@@ -1,8 +1,10 @@
 """
-Predictd - Bet Slip Builder v6 (DYNAMIC WEEK WINDOW)
+Predictd - Bet Slip Builder v7 (AWAY_BEST REMOVED)
+- 4 strategies × 5 sizes = 20 slips
+- Strategies: top_mixed, home_best, dc_best, dc_1x_best
+- All picks within dynamic 8-day week window
+- Enforced league diversity per slip
 - Adaptive confidence: 0.50 → 0.45 → 0.40 → 0.35 → 0.30
-- Dynamic week window: anchors to earliest upcoming match
-  (fixes international break / no-matches-this-week issue)
 - Always saves a file
 """
 
@@ -17,18 +19,15 @@ PREDICTIONS_DIR = "predictions"
 LOGS_DIR = "logs"
 MIN_MATCHES_FOR_LEARNING = 10
 
-# Window: 8 days from the earliest upcoming match
 WEEK_WINDOW_DAYS = 8
-
-# Adaptive confidence tiers
 CONFIDENCE_TIERS = [0.50, 0.45, 0.40, 0.35, 0.30]
 TARGET_SLIP_COUNT = 20
 
 STRATEGY_SEEDS = {
     'top_mixed': 100,
     'home_best': 200,
-    'away_best': 300,
     'dc_best': 400,
+    'dc_1x_best': 500,
 }
 
 
@@ -53,14 +52,10 @@ def load_accuracy_log():
 
 
 # ==============================================================================
-# DYNAMIC WEEK WINDOW (anchored to earliest upcoming match)
+# DYNAMIC WEEK WINDOW
 # ==============================================================================
 
 def get_week_window(df, window_days=WEEK_WINDOW_DAYS):
-    """
-    Return matches within `window_days` starting from the EARLIEST upcoming match.
-    If no future matches exist, returns empty DataFrame.
-    """
     today = pd.Timestamp.now().normalize()
     future = df[df['Date'] >= today].copy()
 
@@ -216,10 +211,12 @@ def build_slips_for_strategy(week_df, market, strategy, sizes, min_confidence):
     filtered = week_df.copy()
     filtered = filtered[filtered[prob_col] >= min_confidence]
 
+    # Strategy filter
     if strategy == 'home_best':
         filtered = filtered[filtered['prediction'] == 'H']
-    elif strategy == 'away_best':
-        filtered = filtered[filtered['prediction'] == 'A']
+    elif strategy == 'dc_1x_best':
+        # Only DC picks where the model chose 1X (Home or Draw)
+        filtered = filtered[filtered['dc_prediction'] == '1X']
 
     if filtered.empty:
         return []
@@ -284,8 +281,8 @@ def build_all_slips_with_adaptive_confidence(week_df):
         all_slips = []
         all_slips += build_slips_for_strategy(week_df, '1x2', 'top_mixed', sizes, tier)
         all_slips += build_slips_for_strategy(week_df, '1x2', 'home_best', sizes, tier)
-        all_slips += build_slips_for_strategy(week_df, '1x2', 'away_best', sizes, tier)
         all_slips += build_slips_for_strategy(week_df, 'dc', 'dc_best', sizes, tier)
+        all_slips += build_slips_for_strategy(week_df, 'dc', 'dc_1x_best', sizes, tier)
 
         print(f"  Generated {len(all_slips)} slips")
 
@@ -311,7 +308,7 @@ def build_all_slips_with_adaptive_confidence(week_df):
 
 def main():
     print("=" * 70)
-    print("PREDICTD - BET SLIP BUILDER v6 (DYNAMIC WEEK WINDOW)")
+    print("PREDICTD - BET SLIP BUILDER v7 (AWAY_BEST REMOVED)")
     print("=" * 70)
 
     preds = load_latest_predictions()
@@ -337,7 +334,6 @@ def main():
     df = score_picks(preds, weights)
     print(f"\n[OK] Scored {len(df)} picks")
 
-    # DYNAMIC WINDOW — anchored to earliest upcoming match
     week_df, anchor, end = get_week_window(df, WEEK_WINDOW_DAYS)
 
     if anchor is None:
@@ -435,7 +431,7 @@ def main():
     print(f"[OK] Match window: {anchor.date()} to {end.date()}")
 
     print("\nBreakdown by strategy:")
-    for strat in ['top_mixed', 'home_best', 'away_best', 'dc_best']:
+    for strat in ['top_mixed', 'home_best', 'dc_best', 'dc_1x_best']:
         count = sum(1 for s in all_slips if s['strategy'] == strat)
         print(f"  {strat:12}: {count} slips")
 
