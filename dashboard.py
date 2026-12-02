@@ -1,8 +1,10 @@
 """
-Predictd Dashboard - Multi-League with 1X2 + DC + Bet Slips + Accuracy Tracking
+Predictd Dashboard - Futuristic Glassmorphism Edition
 """
 
 import streamlit as st
+st.set_page_config(page_title="Predictd", layout="wide", page_icon="⚽")
+
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -11,110 +13,88 @@ import os
 import json
 from datetime import datetime
 
-st.set_page_config(page_title="Predictd", layout="wide", page_icon="⚽")
-st.title("⚽ Predictd - Sports Prediction Lab")
+from src.styles import (
+    apply_custom_styles, hud_card, section_block, top_bar,
+    sidebar_brand, sidebar_section, sidebar_status, sidebar_stat,
+    chart_theme, render_match_row, render_slip_pick, make_sparkline,
+)
+
+apply_custom_styles()
+
+IS_DEMO = st.query_params.get("demo") == "true"
 
 
-# ==============================================================================
-# PATH RESOLUTION
-# ==============================================================================
+# ============================================================================
+# DATA LOADERS
+# ============================================================================
 
-def data_path(filename, live_subfolder=None):
-    snapshot = os.path.join("dashboard_data", filename)
-    if os.path.exists(snapshot):
-        return snapshot
-    if live_subfolder:
-        return os.path.join(live_subfolder, filename)
-    return snapshot
+def data_path(fn, live=None):
+    snap = os.path.join("dashboard_data", fn)
+    if os.path.exists(snap):
+        return snap
+    return os.path.join(live, fn) if live else snap
 
 
-def find_latest_live_file():
-    s = sorted(glob.glob("dashboard_data/live_*.csv"))
+def find_latest(pattern, fallback):
+    s = sorted(glob.glob(os.path.join("dashboard_data", pattern)))
     if s:
         return s[-1]
-    l = sorted(glob.glob("predictions/live_*.csv"))
+    l = sorted(glob.glob(os.path.join(fallback, pattern)))
     return l[-1] if l else None
 
-
-def find_latest_slip_file():
-    s = sorted(glob.glob("dashboard_data/bet_slips_*.csv"))
-    if s:
-        return s[-1]
-    l = sorted(glob.glob("predictions/bet_slips_*.csv"))
-    return l[-1] if l else None
-
-
-def find_slip_accuracy_file():
-    s = os.path.join("dashboard_data", "bet_slip_accuracy.csv")
-    if os.path.exists(s):
-        return s
-    l = os.path.join("logs", "bet_slip_accuracy.csv")
-    return l if os.path.exists(l) else None
-
-
-# ==============================================================================
-# LOADERS
-# ==============================================================================
 
 @st.cache_data(ttl=60)
-def load_latest_predictions():
-    latest = find_latest_live_file()
-    if latest is None:
+def load_predictions():
+    p = find_latest("live_*.csv", "predictions")
+    if not p:
         return pd.DataFrame()
-    df = pd.read_csv(latest)
+    df = pd.read_csv(p)
     df['Date'] = pd.to_datetime(df['Date'], errors='coerce')
-    df['source_file'] = os.path.basename(latest)
-
-    for std, alt in [('pred_home', 'prob_home'),
-                     ('pred_draw', 'prob_draw'),
-                     ('pred_away', 'prob_away')]:
+    for std, alt in [('pred_home', 'prob_home'), ('pred_draw', 'prob_draw'), ('pred_away', 'prob_away')]:
         if std not in df.columns and alt in df.columns:
             df = df.rename(columns={alt: std})
-
-    for col in ['pred_home', 'pred_draw', 'pred_away']:
-        if col not in df.columns:
-            df[col] = 0.333
-
+    for c in ['pred_home', 'pred_draw', 'pred_away']:
+        if c not in df.columns:
+            df[c] = 0.333
     if 'dc_prediction' not in df.columns:
-        ph = df['pred_home'].fillna(0.333)
-        pd_ = df['pred_draw'].fillna(0.333)
-        pa = df['pred_away'].fillna(0.333)
+        ph = df['pred_home'].fillna(.333)
+        pd_ = df['pred_draw'].fillna(.333)
+        pa = df['pred_away'].fillna(.333)
         df['prob_1x'] = ph + pd_
         df['prob_x2'] = pd_ + pa
         df['prob_12'] = ph + pa
         import numpy as np
-        dc_probs = df[['prob_1x', 'prob_x2', 'prob_12']].values
-        df['dc_prediction'] = np.array(['1X', 'X2', '12'])[np.argmax(dc_probs, axis=1)]
-
+        df['dc_prediction'] = np.array(['1X', 'X2', '12'])[df[['prob_1x', 'prob_x2', 'prob_12']].values.argmax(1)]
     if 'League' not in df.columns:
         df['League'] = 'Unknown'
-
     return df
 
 
 @st.cache_data(ttl=60)
-def load_bet_slips():
-    latest = find_latest_slip_file()
-    if latest is None:
+def load_slips():
+    p = find_latest("bet_slips_*.csv", "predictions")
+    if not p:
         return pd.DataFrame()
-    df = pd.read_csv(latest)
+    df = pd.read_csv(p)
+    if df.empty:
+        return df
     df['Date'] = pd.to_datetime(df['Date'], errors='coerce')
     return df
 
 
 @st.cache_data(ttl=60)
-def load_slip_accuracy():
-    path = find_slip_accuracy_file()
-    if path is None:
-        return pd.DataFrame()
-    try:
-        return pd.read_csv(path)
-    except Exception:
-        return pd.DataFrame()
+def load_slip_acc():
+    for cand in ["dashboard_data/bet_slip_accuracy.csv", "logs/bet_slip_accuracy.csv"]:
+        if os.path.exists(cand):
+            try:
+                return pd.read_csv(cand)
+            except Exception:
+                return pd.DataFrame()
+    return pd.DataFrame()
 
 
 @st.cache_data(ttl=60)
-def load_accuracy_summary():
+def load_acc_summary():
     try:
         p = data_path("accuracy_summary.csv", "logs")
         df = pd.read_csv(p)
@@ -126,7 +106,7 @@ def load_accuracy_summary():
 
 
 @st.cache_data(ttl=60)
-def load_accuracy_log():
+def load_acc_log():
     try:
         p = data_path("accuracy_log.csv", "logs")
         df = pd.read_csv(p)
@@ -138,515 +118,505 @@ def load_accuracy_log():
 
 
 @st.cache_data(ttl=60)
-def load_adaptive_status():
+def load_adaptive():
     try:
         p = data_path("adaptive_status.json", "logs")
-        with open(p, 'r') as f:
+        with open(p) as f:
             return json.load(f)
     except Exception:
         return {}
 
 
-# ==============================================================================
-# SIDEBAR
-# ==============================================================================
+# ============================================================================
+# LOAD + COMPUTE
+# ============================================================================
 
-st.sidebar.header("📊 Navigation")
-option = st.sidebar.radio(
-    "Choose a view:",
-    ["🎯 Upcoming Predictions", "🎫 Bet Slips", "📈 Accuracy Tracker",
-     "🧠 Model Insights", "📖 About"]
-)
+preds = load_predictions()
+slips = load_slips()
+slip_acc = load_slip_acc()
+acc = load_acc_summary()
+log = load_acc_log()
+adaptive = load_adaptive()
 
-st.sidebar.markdown("---")
-st.sidebar.markdown("### System Status")
+now = datetime.now()
+today = pd.Timestamp.now().normalize()
 
-preds = load_latest_predictions()
-if not preds.empty:
-    st.sidebar.success(f"✓ {len(preds)} predictions loaded")
-    if 'League' in preds.columns and preds['League'].nunique() > 1:
-        st.sidebar.caption(f"{preds['League'].nunique()} leagues")
-
-slips = load_bet_slips()
-if not slips.empty:
-    st.sidebar.success(f"✓ {slips['slip_id'].nunique()} bet slips")
-
-acc = load_accuracy_summary()
-if not acc.empty:
-    latest_acc = acc.iloc[-1].get('accuracy', None)
-    if latest_acc is not None:
-        st.sidebar.metric("1X2 Accuracy", f"{latest_acc*100:.1f}%")
-    latest_dc_acc = acc.iloc[-1].get('dc_accuracy', None)
-    if latest_dc_acc is not None and pd.notna(latest_dc_acc):
-        st.sidebar.metric("DC Accuracy", f"{latest_dc_acc*100:.1f}%")
-
-slip_acc = load_slip_accuracy()
+total_matches = int(acc.iloc[-1]['total_matches']) if not acc.empty else 0
+acc_1x2 = float(acc.iloc[-1]['accuracy']) * 100 if not acc.empty else None
+acc_dc = None
+if not acc.empty and 'dc_accuracy' in acc.columns and pd.notna(acc.iloc[-1].get('dc_accuracy')):
+    acc_dc = float(acc.iloc[-1]['dc_accuracy']) * 100
+slip_rate = None
 if not slip_acc.empty:
-    wins = (slip_acc['outcome'] == 'WIN').sum()
-    st.sidebar.metric("Slip Win Rate", f"{wins}/{len(slip_acc)} = {wins/len(slip_acc)*100:.1f}%")
+    slip_rate = (slip_acc['outcome'] == 'WIN').mean() * 100
 
-st.sidebar.markdown("---")
-st.sidebar.markdown("### 🚨 Alerts")
+spark_1x2 = acc['accuracy'].dropna().tail(15).tolist() if not acc.empty else []
+spark_dc = acc['dc_accuracy'].dropna().tail(15).tolist() if not acc.empty and 'dc_accuracy' in acc.columns else []
+spark_matches = acc['total_matches'].dropna().tail(15).tolist() if not acc.empty else []
 
-adaptive = load_adaptive_status()
-if adaptive:
-    overall = adaptive.get('overall_status', 'no_data')
-    trend = adaptive.get('trend', 'unknown')
-    status_emoji = {'excellent': '🟢', 'good': '🟢', 'warning': '🟡',
-                    'critical': '🔴', 'no_data': '⚪'}.get(overall, '⚪')
-    trend_emoji = {'improving': '📈', 'worsening': '📉',
-                   'stable': '➡️', 'insufficient_data': '⏳'}.get(trend, '❓')
-    st.sidebar.markdown(f"{status_emoji} Status: **{overall.upper()}**")
-    st.sidebar.markdown(f"{trend_emoji} Trend: **{trend}**")
-    alerts = adaptive.get('alerts', [])
-    for alert in alerts:
-        level = alert.get('level', 'INFO')
-        msg = alert.get('message', '')
-        if level == 'CRITICAL':
-            st.sidebar.error(msg)
-        elif level == 'WARNING':
-            st.sidebar.warning(msg)
-        elif level == 'EXCELLENT':
-            st.sidebar.success(msg)
-        else:
-            st.sidebar.info(msg)
+ticker_items = [
+    f"⚡ <b>{total_matches:,}</b> matches tracked",
+    f"🎯 <b>{acc_1x2:.1f}%</b> 1X2 accuracy" if acc_1x2 else "🎯 awaiting data",
+    f"🛡️ <b>{acc_dc:.1f}%</b> double chance" if acc_dc else "🛡️ awaiting data",
+    f"🎫 <b>{slip_rate:.1f}%</b> slip win rate" if slip_rate else "🎫 awaiting slips",
+    f"🏆 <b>{preds['League'].nunique() if not preds.empty else 0}</b> competitions",
+    f"📊 <b>{len(preds[preds['Date'] >= today]) if not preds.empty else 0}</b> upcoming matches",
+    f"<i>● SYSTEM ONLINE</i>",
+]
+
+top_bar(ticker_items, now.strftime("%H:%M:%S UTC"))
 
 
-# ==============================================================================
-# VIEW 1: UPCOMING PREDICTIONS
-# ==============================================================================
+# ============================================================================
+# KPI CARDS
+# ============================================================================
 
-if option == "🎯 Upcoming Predictions":
-    st.subheader("🎯 Upcoming Match Predictions")
+c1, c2, c3, c4 = st.columns(4)
 
-    if preds.empty:
-        st.warning("No predictions available.")
+with c1:
+    hud_card(
+        "MATCHES ANALYZED",
+        f"{total_matches:,}",
+        subtitle="Across 5 domestic leagues",
+        accent="#00E5FF",
+        icon="database",
+        spark=spark_matches,
+    )
+
+with c2:
+    val = f"{acc_1x2:.1f}" if acc_1x2 is not None else "—"
+    hud_card(
+        "1X2 ACCURACY",
+        val,
+        unit="%" if acc_1x2 is not None else "",
+        subtitle="Home / Draw / Away",
+        accent="#00E5FF",
+        icon="target",
+        spark=spark_1x2,
+    )
+
+with c3:
+    val = f"{acc_dc:.1f}" if acc_dc is not None else "—"
+    hud_card(
+        "DOUBLE CHANCE",
+        val,
+        unit="%" if acc_dc is not None else "",
+        subtitle="1X / X2 / 12",
+        accent="#7C4DFF",
+        icon="shield",
+        spark=spark_dc,
+    )
+
+with c4:
+    val = f"{slip_rate:.1f}" if slip_rate is not None else "—"
+    sub = f"{int((slip_acc['outcome']=='WIN').sum())}/{len(slip_acc)} slips" if not slip_acc.empty else "Awaiting results"
+    hud_card(
+        "SLIP WIN RATE",
+        val,
+        unit="%" if slip_rate is not None else "",
+        subtitle=sub,
+        accent="#00FFA3",
+        icon="ticket",
+    )
+
+
+# ============================================================================
+# SIDEBAR
+# ============================================================================
+
+with st.sidebar:
+    sidebar_brand()
+    st.markdown(
+        f'<p style="color:#5A6A8C;font-size:10px;font-family:JetBrains Mono;letter-spacing:0.15em;margin:0">SYNCED · {now.strftime("%H:%M")}</p>',
+        unsafe_allow_html=True,
+    )
+
+    sidebar_section("Monitor")
+    if adaptive:
+        overall = adaptive.get('overall_status', 'no_data')
+        colors = {
+            'excellent': '#00FFA3', 'good': '#00FFA3',
+            'warning': '#FFB020', 'critical': '#FF3D71', 'no_data': '#5A6A8C',
+        }
+        color = colors.get(overall, '#5A6A8C')
+        sidebar_status(overall.upper(), color)
+        sidebar_stat("TREND", adaptive.get('trend', '—').upper())
     else:
-        today = pd.Timestamp.now().normalize()
+        sidebar_status("AWAITING", "#5A6A8C")
+
+    sidebar_section("Data Feeds")
+    sidebar_stat("PREDICTIONS", len(preds) if not preds.empty else 0)
+    sidebar_stat("SLIPS", slips['slip_id'].nunique() if not slips.empty else 0)
+    sidebar_stat("LEAGUES", preds['League'].nunique() if not preds.empty else 0)
+    sidebar_stat("UPCOMING", len(preds[preds['Date'] >= today]) if not preds.empty else 0)
+
+    sidebar_section("Alerts")
+    if adaptive and adaptive.get('alerts'):
+        for a in adaptive['alerts'][:4]:
+            lvl = a.get('level', 'INFO')
+            msg = a.get('message', '')
+            if lvl == 'CRITICAL':
+                st.error(msg[:80])
+            elif lvl == 'WARNING':
+                st.warning(msg[:80])
+            elif lvl == 'EXCELLENT':
+                st.success(msg[:80])
+            else:
+                st.info(msg[:80])
+    else:
+        st.markdown('<p style="color:#00FFA3;font-size:11px">✓ No active alerts</p>', unsafe_allow_html=True)
+
+    if IS_DEMO:
+        st.markdown("---")
+        st.caption("🔍 Public Demo Mode")
+
+
+# ============================================================================
+# TABS
+# ============================================================================
+
+tab_pred, tab_slips, tab_acc, tab_ins, tab_about = st.tabs([
+    "🎯  Predictions",
+    "🎫  Bet Slips",
+    "📈  Accuracy",
+    "🧠  Insights",
+    "📖  About",
+])
+
+
+# ============================================================================
+# TAB 1 — PREDICTIONS
+# ============================================================================
+
+with tab_pred:
+    if preds.empty:
+        st.warning("No predictions available. Run `python src/predict_live.py`.")
+    else:
         upcoming = preds[preds['Date'] >= today].copy()
-        st.metric("Total Upcoming Matches", len(upcoming))
+        section_block("01 // OVERVIEW", f"Upcoming Matches · {len(upcoming)}")
 
         if upcoming.empty:
             st.info("No upcoming matches.")
         else:
-            col1, col2, col3 = st.columns(3)
-            col1.metric("Home Picks", (upcoming['prediction'] == 'H').sum())
-            col2.metric("Draw Picks", (upcoming['prediction'] == 'D').sum())
-            col3.metric("Away Picks", (upcoming['prediction'] == 'A').sum())
-
-            st.markdown("---")
-            st.markdown("### 🔍 Filters")
-            fcol1, fcol2, fcol3 = st.columns(3)
-            with fcol1:
-                league_filter = st.multiselect("Leagues",
+            fc1, fc2, fc3 = st.columns([2, 2, 1.5])
+            with fc1:
+                league_filter = st.multiselect(
+                    "COMPETITIONS",
                     options=sorted(upcoming['League'].unique()),
-                    default=sorted(upcoming['League'].unique()))
-            with fcol2:
-                market_view = st.selectbox("Market",
-                    options=['Both (1X2 + DC)', '1X2 Only', 'DC Only'])
-            with fcol3:
-                min_confidence = st.slider("Min confidence", 0.0, 1.0, 0.0, 0.05)
+                    default=sorted(upcoming['League'].unique()),
+                )
+            with fc2:
+                market_view = st.selectbox("MARKET VIEW", ['Both (1X2 + DC)', '1X2 Only', 'DC Only'])
+            with fc3:
+                min_conf = st.slider("MIN CONF", 0.0, 1.0, 0.0, 0.05)
 
             upcoming['max_conf'] = upcoming[['pred_home', 'pred_draw', 'pred_away']].max(axis=1)
             filtered = upcoming[
-                (upcoming['max_conf'] >= min_confidence) &
-                (upcoming['League'].isin(league_filter))
+                (upcoming['max_conf'] >= min_conf) & (upcoming['League'].isin(league_filter))
             ].sort_values(['Date', 'max_conf'], ascending=[True, False])
 
-            st.caption(f"Showing {len(filtered)} of {len(upcoming)} matches")
+            st.markdown(
+                f'<p style="color:#5A6A8C;font-size:11px;font-family:JetBrains Mono;letter-spacing:0.1em;margin:12px 0">SHOWING {len(filtered)} / {len(upcoming)} MATCHES</p>',
+                unsafe_allow_html=True,
+            )
 
             for league in sorted(filtered['League'].unique()):
-                league_df = filtered[filtered['League'] == league]
-                st.markdown(f"### {league} ({len(league_df)} matches)")
-
-                for _, row in league_df.iterrows():
-                    with st.container():
-                        c1, c2, c3, c4 = st.columns([1.2, 2, 1.5, 3])
-                        c1.markdown(f"**{row['Date'].strftime('%b %d, %Y')}**")
-                        c2.markdown(f"**{row['HomeTeam']}** vs **{row['AwayTeam']}**")
-
-                        if market_view == 'Both (1X2 + DC)':
-                            c3.markdown(
-                                f"1X2: **`{row['prediction']}`**<br>"
-                                f"DC: **`{row.get('dc_prediction', '?')}`**",
-                                unsafe_allow_html=True)
-                        elif market_view == '1X2 Only':
-                            c3.markdown(f"### `{row['prediction']}`")
-                        else:
-                            c3.markdown(f"### `{row.get('dc_prediction', '?')}`")
-
-                        if market_view == 'Both (1X2 + DC)':
-                            probs = [row['pred_home'], row['pred_draw'], row['pred_away'],
-                                    row.get('prob_1x', 0), row.get('prob_x2', 0), row.get('prob_12', 0)]
-                            labels = ['H', 'D', 'A', '1X', 'X2', '12']
-                            colors = ['#2E86C1', '#F1C40F', '#E74C3C', '#7FB3D5', '#F7DC6F', '#EC7063']
-                        elif market_view == '1X2 Only':
-                            probs = [row['pred_home'], row['pred_draw'], row['pred_away']]
-                            labels = ['Home', 'Draw', 'Away']
-                            colors = ['#2E86C1', '#F1C40F', '#E74C3C']
-                        else:
-                            probs = [row.get('prob_1x', 0), row.get('prob_x2', 0), row.get('prob_12', 0)]
-                            labels = ['1X', 'X2', '12']
-                            colors = ['#7FB3D5', '#F7DC6F', '#EC7063']
-
-                        fig = go.Figure()
-                        fig.add_trace(go.Bar(x=labels, y=probs, marker_color=colors,
-                                             text=[f"{p*100:.0f}%" for p in probs],
-                                             textposition='outside'))
-                        fig.update_layout(height=180, margin=dict(l=0, r=0, t=0, b=0),
-                                          yaxis_range=[0, 1], showlegend=False,
-                                          yaxis=dict(showticklabels=False))
-                        c4.plotly_chart(fig, width='stretch', key=f"chart_{row.name}")
-                    st.markdown("---")
+                ldf = filtered[filtered['League'] == league]
+                st.markdown(
+                    f'<h3 style="margin-top:20px;color:#8B9AC2;font-family:Space Grotesk;font-size:14px;letter-spacing:0.1em;text-transform:uppercase">{league} · {len(ldf)}</h3>',
+                    unsafe_allow_html=True,
+                )
+                for _, row in ldf.iterrows():
+                    render_match_row(row, market_view)
 
 
-# ==============================================================================
-# VIEW 2: BET SLIPS
-# ==============================================================================
+# ============================================================================
+# TAB 2 — BET SLIPS
+# ============================================================================
 
-elif option == "🎫 Bet Slips":
-    st.subheader("🎫 Learning-Optimized Bet Slips")
-
+with tab_slips:
     if slips.empty:
-        st.warning("No bet slips available. Run `python src\\bet_slip_builder.py` first.")
+        st.warning("No bet slips available. Run `python src/bet_slip_builder.py`.")
     else:
-        # Filter controls
-        st.markdown("### 🔍 Filters")
-        fcol1, fcol2 = st.columns(2)
-        with fcol1:
-            strategy_filter = st.multiselect(
-                "Strategy",
-                options=sorted(slips['strategy'].unique()),
-                default=sorted(slips['strategy'].unique())
+        section_block("02 // SLIPS", "Learning-Optimized Combinations")
+
+        strat_desc = {
+            'top_mixed': '🏆 Best Overall',
+    'home_best': '🏠 Best Home',
+    'dc_best': '🛡️ Best Double Chance',
+    'dc_1x_best': '🔒 Safest DC (1X Only)',
+        }
+
+        fc1, fc2 = st.columns(2)
+        with fc1:
+            strat_filter = st.multiselect(
+                "STRATEGY",
+                sorted(slips['strategy'].unique()),
+                sorted(slips['strategy'].unique()),
             )
-        with fcol2:
-            market_filter = st.multiselect(
-                "Market",
-                options=sorted(slips['market'].unique()),
-                default=sorted(slips['market'].unique())
+        with fc2:
+            mkt_filter = st.multiselect(
+                "MARKET",
+                sorted(slips['market'].unique()),
+                sorted(slips['market'].unique()),
             )
 
-        filtered_slips = slips[
-            slips['strategy'].isin(strategy_filter) &
-            slips['market'].isin(market_filter)
-        ]
+        fs = slips[slips['strategy'].isin(strat_filter) & slips['market'].isin(mkt_filter)]
 
-        # Summary metrics
-        n_slips = filtered_slips['slip_id'].nunique() if not filtered_slips.empty else 0
-        st.metric("Showing Slips", n_slips)
+        for strat in sorted(fs['strategy'].unique()):
+            sd = fs[fs['strategy'] == strat]
+            st.markdown(
+                f'<h3 style="margin-top:28px;color:#8B9AC2;font-family:Space Grotesk;font-size:14px;letter-spacing:0.1em;text-transform:uppercase">{strat_desc.get(strat, strat)} · {strat}</h3>',
+                unsafe_allow_html=True,
+            )
 
-        st.markdown("---")
+            for sid in sorted(sd['slip_id'].unique()):
+                sdata = sd[sd['slip_id'] == sid]
+                if sdata.empty:
+                    continue
+                size = int(sdata['size'].iloc[0])
+                comb = float(sdata['combined_prob'].iloc[0])
+                leagues = sorted(sdata['League'].unique())
+                dot = "🟢" if comb >= 0.5 else ("🟡" if comb >= 0.25 else "🔴")
 
-        if filtered_slips.empty:
-            st.info("No slips match your filters.")
-        else:
-            # Group by strategy + market
-            for strat in sorted(filtered_slips['strategy'].unique()):
-                strat_data = filtered_slips[filtered_slips['strategy'] == strat]
-                strat_market = strat_data['market'].iloc[0]
+                with st.expander(
+                    f"{dot} Slip #{sid}  ·  {size}-fold  ·  {comb*100:.1f}%  ·  {1/comb:.2f}x  ·  {len(leagues)} leagues",
+                    expanded=False,
+                ):
+                    for _, row in sdata.sort_values('pick_num').iterrows():
+                        render_slip_pick(row)
 
-                # Strategy header with description
-                strategy_desc = {
-                    'top_mixed': '🏆 Best overall picks across H/D/A',
-                    'home_best': '🏠 Best home-win picks only',
-                    'away_best': '✈️ Best away-win picks only',
-                    'dc_best': '🛡️ Best Double Chance picks (safest)',
-                }.get(strat, '')
-
-                st.markdown(f"## {strategy_desc} — `{strat}`")
-
-                slip_ids = sorted(strat_data['slip_id'].unique())
-
-                for slip_id in slip_ids:
-                    slip_data = strat_data[strat_data['slip_id'] == slip_id]
-                    if slip_data.empty:
-                        continue
-
-                    size = int(slip_data['size'].iloc[0])
-                    combined = float(slip_data['combined_prob'].iloc[0])
-                    leagues = sorted(slip_data['League'].unique())
-
-                    if combined >= 0.5:
-                        status = "🟢"
-                    elif combined >= 0.25:
-                        status = "🟡"
-                    else:
-                        status = "🔴"
-
-                    with st.expander(
-                        f"{status} **Slip #{slip_id}** — {size}-fold | "
-                        f"Combined: {combined*100:.1f}% | "
-                        f"Odds: {1/combined:.2f}x | "
-                        f"Leagues: {', '.join(leagues)}",
-                        expanded=False
-                    ):
-                        for _, row in slip_data.sort_values('pick_num').iterrows():
-                            cols = st.columns([0.4, 1.2, 1.8, 0.7, 0.7, 0.7])
-                            cols[0].markdown(f"**{int(row['pick_num'])}**")
-                            cols[1].markdown(f"{row['Date'].strftime('%b %d')} • {row['League']}")
-                            cols[2].markdown(f"**{row['HomeTeam']}** vs {row['AwayTeam']}")
-                            cols[3].markdown(f"**`{row['prediction']}`**")
-                            cols[4].markdown(f"{row['probability']*100:.1f}%")
-                            cols[5].markdown(f"*{row['score']:.2f}*")
-
-                        st.markdown(f"**Combined probability:** {combined*100:.2f}% "
-                                    f"| **Implied odds:** {1/combined:.2f}x")
-
-                st.markdown("---")
-
-        # ============================================================
-        # HISTORICAL BET SLIP ACCURACY
-        # ============================================================
-        st.markdown("## 📊 Historical Bet Slip Accuracy")
-
+        section_block("02.5 // SLIP RECORD", "Historical Performance")
         if slip_acc.empty:
-            st.info("No bet slips have been fully played yet. "
-                    "Once all picks in a slip resolve, accuracy will appear here.")
+            st.info("No fully-played slips yet.")
         else:
-            wins = (slip_acc['outcome'] == 'WIN').sum()
-            total_slips = len(slip_acc)
-            win_rate = wins / total_slips
+            wins = int((slip_acc['outcome'] == 'WIN').sum())
+            total = len(slip_acc)
+            rate = wins / total * 100
+            avg = slip_acc['combined_prob'].mean() * 100
+            gap = avg - rate
 
-            # Top metrics
-            mc1, mc2, mc3, mc4 = st.columns(4)
-            mc1.metric("Slips Evaluated", total_slips)
-            mc2.metric("Wins", int(wins))
-            mc3.metric("Win Rate", f"{win_rate*100:.1f}%")
-            avg_pred = slip_acc['combined_prob'].mean()
-            mc4.metric("Avg Predicted", f"{avg_pred*100:.1f}%")
+            m1, m2, m3, m4 = st.columns(4)
+            with m1:
+                hud_card("EVALUATED", str(total), accent="#00E5FF", icon="ticket")
+            with m2:
+                hud_card("WINS", str(wins), accent="#00FFA3", icon="target")
+            with m3:
+                hud_card("WIN RATE", f"{rate:.1f}", unit="%", accent="#00FFA3", icon="shield")
+            with m4:
+                hud_card("AVG PREDICTED", f"{avg:.1f}", unit="%", accent="#7C4DFF", icon="target")
 
-            # Calibration
-            gap = (avg_pred - win_rate) * 100
+            st.markdown("<br>", unsafe_allow_html=True)
             if gap > 5:
-                st.warning(f"⚠️ Model overconfident by {gap:.1f} pp "
-                           f"(predicted {avg_pred*100:.1f}%, actually won {win_rate*100:.1f}%)")
+                st.warning(f"⚠️ Overconfident by {gap:.1f} pp")
             elif gap < -5:
-                st.success(f"✅ Model under-confident by {abs(gap):.1f} pp "
-                           f"(predicted {avg_pred*100:.1f}%, actually won {win_rate*100:.1f}%)")
+                st.success(f"✅ Under-confident by {abs(gap):.1f} pp")
             else:
-                st.success(f"✅ Well-calibrated (gap: {gap:.1f} pp)")
+                st.success(f"✅ Well-calibrated (gap {gap:+.1f} pp)")
 
-            # Charts
-            chart_col1, chart_col2 = st.columns(2)
-
-            with chart_col1:
-                st.markdown("### Win Rate by Strategy")
-                strat_stats = []
-                for strat in ['top_mixed', 'home_best', 'away_best', 'dc_best']:
-                    sub = slip_acc[slip_acc['strategy'] == strat]
-                    if len(sub) == 0:
-                        continue
-                    w = (sub['outcome'] == 'WIN').sum()
-                    strat_stats.append({
-                        'strategy': strat,
-                        'matches': len(sub),
-                        'wins': int(w),
-                        'win_rate': w / len(sub),
-                    })
-                if strat_stats:
-                    strat_df = pd.DataFrame(strat_stats)
-                    fig = px.bar(strat_df, x='strategy', y='win_rate',
-                                text=strat_df['win_rate'].apply(lambda x: f"{x*100:.0f}%"),
-                                color='strategy',
-                                color_discrete_sequence=px.colors.qualitative.Set2)
-                    fig.update_layout(yaxis_tickformat='.0%', showlegend=False,
-                                     yaxis_title="Win Rate")
-                    fig.update_traces(textposition='outside')
-                    st.plotly_chart(fig, width='stretch')
-
-            with chart_col2:
-                st.markdown("### Win Rate by Slip Size")
-                size_stats = []
-                for sz in sorted(slip_acc['size'].unique()):
-                    sub = slip_acc[slip_acc['size'] == sz]
-                    if len(sub) == 0:
-                        continue
-                    w = (sub['outcome'] == 'WIN').sum()
-                    size_stats.append({
-                        'size': f"{int(sz)}-fold",
-                        'matches': len(sub),
-                        'wins': int(w),
-                        'win_rate': w / len(sub),
-                    })
-                if size_stats:
-                    size_df = pd.DataFrame(size_stats)
-                    fig = px.bar(size_df, x='size', y='win_rate',
-                                text=size_df['win_rate'].apply(lambda x: f"{x*100:.0f}%"),
-                                color='size',
-                                color_discrete_sequence=px.colors.qualitative.Pastel)
-                    fig.update_layout(yaxis_tickformat='.0%', showlegend=False,
-                                     yaxis_title="Win Rate")
-                    fig.update_traces(textposition='outside')
-                    st.plotly_chart(fig, width='stretch')
-
-            # Detail table
-            st.markdown("### All Evaluated Slips")
-            display = slip_acc.sort_values('slip_date', ascending=False).copy()
-            display['outcome_icon'] = display['outcome'].map({'WIN': '✅', 'LOSS': '❌'})
-            display['combined_prob_pct'] = (display['combined_prob'] * 100).round(1).astype(str) + '%'
-            st.dataframe(
-                display[['slip_date', 'strategy', 'market', 'size',
-                         'outcome_icon', 'combined_prob_pct', 'outcome']],
-                width='stretch'
-            )
+            strat_stats = []
+            for s in ['top_mixed', 'home_best', 'away_best', 'dc_best']:
+                sub = slip_acc[slip_acc['strategy'] == s]
+                if len(sub) == 0:
+                    continue
+                strat_stats.append({'strategy': s, 'rate': (sub['outcome'] == 'WIN').mean() * 100})
+            if strat_stats:
+                df = pd.DataFrame(strat_stats)
+                fig = px.bar(
+                    df, x='strategy', y='rate', color='strategy',
+                    color_discrete_sequence=['#00E5FF', '#7C4DFF', '#00FFA3', '#FFB020'],
+                    text=df['rate'].apply(lambda x: f"{x:.0f}%"),
+                )
+                fig.update_traces(textposition='outside', marker_line_width=0)
+                fig.update_layout(**chart_theme(280, "Win Rate by Strategy"), showlegend=False)
+                fig.update_yaxes(tickformat='.0f', title="Win %")
+                st.plotly_chart(fig, width='stretch')
 
 
-# ==============================================================================
-# VIEW 3: ACCURACY TRACKER
-# ==============================================================================
+# ============================================================================
+# TAB 3 — ACCURACY
+# ============================================================================
 
-elif option == "📈 Accuracy Tracker":
-    st.subheader("📈 Prediction Accuracy")
-
-    summary = load_accuracy_summary()
-    log = load_accuracy_log()
-    adaptive = load_adaptive_status()
-
-    if summary.empty:
+with tab_acc:
+    if acc.empty:
         st.info("No accuracy data yet.")
     else:
-        latest = summary.iloc[-1]
-        col1, col2, col3, col4 = st.columns(4)
-        col1.metric("1X2 Accuracy", f"{latest['accuracy']*100:.2f}%")
-        col2.metric("1X2 Correct", f"{int(latest['correct'])}/{int(latest['total_matches'])}")
-        if 'dc_accuracy' in latest and pd.notna(latest['dc_accuracy']):
-            col3.metric("DC Accuracy", f"{latest['dc_accuracy']*100:.2f}%")
-            col4.metric("DC Correct", f"{int(latest['dc_correct'])}/{int(latest['total_matches'])}")
-        else:
-            col3.metric("DC Accuracy", "N/A")
-            col4.metric("DC Correct", "N/A")
+        section_block("03 // ACCURACY", "Prediction Accuracy Over Time")
 
-        if len(summary) > 1 and 'dc_accuracy' in summary.columns:
+        latest = acc.iloc[-1]
+        m1, m2, m3, m4 = st.columns(4)
+        with m1:
+            hud_card(
+                "1X2",
+                f"{latest['accuracy']*100:.2f}",
+                unit="%",
+                subtitle=f"{int(latest['correct'])}/{int(latest['total_matches'])}",
+                accent="#00E5FF",
+                icon="target",
+            )
+        with m2:
+            if 'dc_accuracy' in latest and pd.notna(latest['dc_accuracy']):
+                hud_card(
+                    "DOUBLE CHANCE",
+                    f"{latest['dc_accuracy']*100:.2f}",
+                    unit="%",
+                    subtitle=f"{int(latest['dc_correct'])}/{int(latest['total_matches'])}",
+                    accent="#7C4DFF",
+                    icon="shield",
+                )
+            else:
+                hud_card("DOUBLE CHANCE", "—", accent="#7C4DFF", icon="shield")
+        with m3:
+            if 'timestamp' in latest and pd.notna(latest['timestamp']):
+                hud_card(
+                    "LAST UPDATE",
+                    latest['timestamp'].strftime('%b %d'),
+                    subtitle=latest['timestamp'].strftime('%H:%M'),
+                    accent="#00FFA3",
+                    icon="database",
+                )
+        with m4:
+            if adaptive:
+                hud_card("TREND", adaptive.get('trend', '—').title(), accent="#FFB020", icon="target")
+
+        if len(acc) > 1 and 'dc_accuracy' in acc.columns:
             fig = go.Figure()
-            fig.add_trace(go.Scatter(x=summary['timestamp'], y=summary['accuracy'],
-                                     mode='lines+markers', name='1X2'))
-            if 'dc_accuracy' in summary.columns:
-                fig.add_trace(go.Scatter(x=summary['timestamp'], y=summary['dc_accuracy'],
-                                         mode='lines+markers', name='Double Chance'))
-            fig.update_layout(title="Accuracy Over Time", yaxis_tickformat='.1%')
+            fig.add_trace(go.Scatter(
+                x=acc['timestamp'], y=acc['accuracy'] * 100, mode='lines+markers', name='1X2',
+                line=dict(color='#00E5FF', width=2.5, shape='spline'),
+                marker=dict(size=6, color='#00E5FF', line=dict(width=2, color='#060A14')),
+            ))
+            fig.add_trace(go.Scatter(
+                x=acc['timestamp'], y=acc['dc_accuracy'] * 100, mode='lines+markers', name='Double Chance',
+                line=dict(color='#7C4DFF', width=2.5, shape='spline'),
+                marker=dict(size=6, color='#7C4DFF', line=dict(width=2, color='#060A14')),
+            ))
+            fig.update_layout(**chart_theme(360, "Accuracy Trend"))
+            fig.update_yaxes(title="Accuracy %")
             st.plotly_chart(fig, width='stretch')
 
         if adaptive:
-            st.markdown("---")
-            st.markdown("### 🚨 Adaptive Monitor")
-            c1, c2 = st.columns(2)
-            c1.metric("Overall Status", adaptive.get('overall_status', 'no_data').upper())
-            c2.metric("Trend", adaptive.get('trend', 'unknown'))
-
+            section_block("03.1 // MONITOR", "Adaptive Windows")
             windows = adaptive.get('windows', {})
             if windows:
-                st.markdown("#### Rolling Windows")
-                for wname, w in windows.items():
-                    if w:
-                        st.write(f"**{wname}**: {w['accuracy']*100:.1f}% ({w['correct']}/{w['matches']})")
-
-            alerts = adaptive.get('alerts', [])
-            if alerts:
-                st.markdown("#### Alerts")
-                for a in alerts:
-                    lvl, msg, act = a.get('level'), a.get('message'), a.get('action', '')
-                    if lvl == 'CRITICAL':
-                        st.error(f"🔴 {msg} — {act}")
-                    elif lvl == 'WARNING':
-                        st.warning(f"⚠️ {msg} — {act}")
-                    elif lvl == 'EXCELLENT':
-                        st.success(f"🟢 {msg} — {act}")
-                    else:
-                        st.info(f"ℹ️ {msg} — {act}")
+                wc = st.columns(len(windows))
+                for i, (wn, w) in enumerate(windows.items()):
+                    with wc[i]:
+                        if w:
+                            hud_card(
+                                wn.replace('_', ' ').upper(),
+                                f"{w['accuracy']*100:.1f}",
+                                unit="%",
+                                subtitle=f"{w['correct']}/{w['matches']}",
+                                accent="#00E5FF",
+                                icon="target",
+                            )
+                        else:
+                            hud_card(wn.replace('_', ' ').upper(), "—", accent="#00E5FF", icon="target")
 
         if not log.empty and 'correct' in log.columns and 'FTR' in log.columns:
-            st.markdown("---")
-            st.markdown("### Confusion Matrix (1X2)")
+            section_block("03.2 // OUTCOMES", "Confusion Matrix")
             cm = pd.crosstab(log['prediction'], log['FTR'])
-            fig_cm = px.imshow(cm, labels=dict(x="Actual", y="Predicted", color="Count"),
-                                color_continuous_scale='Blues', text_auto=True)
-            st.plotly_chart(fig_cm, width='stretch')
+            fig = px.imshow(
+                cm,
+                labels=dict(x="Actual", y="Predicted", color="Count"),
+                color_continuous_scale=['#060A14', '#00E5FF'],
+                text_auto=True,
+            )
+            fig.update_layout(**chart_theme(400))
+            st.plotly_chart(fig, width='stretch')
 
         if not log.empty:
-            st.markdown("### Recent Match Results")
-            cols = ['Date', 'League', 'HomeTeam', 'AwayTeam',
-                    'prediction', 'dc_prediction', 'FTR', 'correct', 'dc_correct']
-            available = [c for c in cols if c in log.columns]
-            st.dataframe(log[available].sort_values('Date', ascending=False).head(50),
-                         width='stretch')
+            section_block("03.3 // LOG", "Recent Match Results")
+            cols = ['Date', 'League', 'HomeTeam', 'AwayTeam', 'prediction', 'dc_prediction', 'FTR', 'correct', 'dc_correct']
+            avail = [c for c in cols if c in log.columns]
+            st.dataframe(log[avail].sort_values('Date', ascending=False).head(50), width='stretch')
 
 
-# ==============================================================================
-# VIEW 4: MODEL INSIGHTS
-# ==============================================================================
+# ============================================================================
+# TAB 4 — INSIGHTS
+# ============================================================================
 
-elif option == "🧠 Model Insights":
-    st.subheader("🧠 Model Performance & Insights")
-
+with tab_ins:
     if preds.empty:
         st.warning("No predictions available.")
     else:
+        section_block("04 // INSIGHTS", "Model Behavior")
         preds['max_conf'] = preds[['pred_home', 'pred_draw', 'pred_away']].max(axis=1)
 
-        col1, col2 = st.columns(2)
-        with col1:
-            st.markdown("### Confidence Distribution")
+        cc1, cc2 = st.columns(2)
+        with cc1:
             fig = px.histogram(preds, x='max_conf', nbins=20)
-            fig.update_layout(xaxis_tickformat='.0%', showlegend=False)
+            fig.update_traces(marker_color='#00E5FF', marker_line_width=0)
+            fig.update_layout(**chart_theme(320, "Confidence Distribution"), showlegend=False, bargap=0.1)
+            fig.update_xaxes(tickformat='.0%', title="Max Confidence")
             st.plotly_chart(fig, width='stretch')
 
-        with col2:
-            st.markdown("### 1X2 Distribution")
+        with cc2:
             dist = preds['prediction'].value_counts().reset_index()
             dist.columns = ['Outcome', 'Count']
-            fig = px.pie(dist, names='Outcome', values='Count', color='Outcome',
-                         color_discrete_map={'H': '#2E86C1', 'D': '#F1C40F', 'A': '#E74C3C'})
+            fig = px.pie(
+                dist, names='Outcome', values='Count', color='Outcome', hole=0.55,
+                color_discrete_map={'H': '#00E5FF', 'D': '#FFB020', 'A': '#FF3D71'},
+            )
+            fig.update_layout(**chart_theme(320, "1X2 Prediction Split"))
+            fig.update_traces(marker=dict(line=dict(color='#060A14', width=2)))
             st.plotly_chart(fig, width='stretch')
 
         if 'dc_prediction' in preds.columns:
-            st.markdown("### Double Chance Distribution")
-            dc_dist = preds['dc_prediction'].value_counts().reset_index()
-            dc_dist.columns = ['DC Outcome', 'Count']
-            fig = px.bar(dc_dist, x='DC Outcome', y='Count', color='DC Outcome',
-                         color_discrete_map={'1X': '#7FB3D5', 'X2': '#F7DC6F', '12': '#EC7063'})
+            dist = preds['dc_prediction'].value_counts().reset_index()
+            dist.columns = ['DC', 'Count']
+            fig = px.bar(
+                dist, x='DC', y='Count', color='DC',
+                color_discrete_map={'1X': '#00E5FF', 'X2': '#7C4DFF', '12': '#00FFA3'},
+            )
+            fig.update_traces(marker_line_width=0)
+            fig.update_layout(**chart_theme(320, "Double Chance Split"), showlegend=False)
             st.plotly_chart(fig, width='stretch')
 
         if 'League' in preds.columns and preds['League'].nunique() > 1:
-            st.markdown("### Predictions by League")
-            fig = px.histogram(preds, x='League', color='prediction',
-                               color_discrete_map={'H': '#2E86C1', 'D': '#F1C40F', 'A': '#E74C3C'},
-                               barmode='stack')
+            fig = px.histogram(
+                preds, x='League', color='prediction',
+                color_discrete_map={'H': '#00E5FF', 'D': '#FFB020', 'A': '#FF3D71'},
+                barmode='stack',
+            )
+            fig.update_traces(marker_line_width=0)
+            fig.update_layout(**chart_theme(380, "Predictions by Competition"))
+            fig.update_xaxes(title="")
             st.plotly_chart(fig, width='stretch')
 
 
-# ==============================================================================
-# VIEW 5: ABOUT
-# ==============================================================================
+# ============================================================================
+# TAB 5 — ABOUT
+# ============================================================================
 
-else:
-    st.subheader("📖 About Predictd")
-    st.markdown("### What is Predictd?")
-    st.markdown("A sports prediction lab using market odds across 7 top European competitions.")
+with tab_about:
+    section_block("05 // INFO", "About Predictd")
+    st.markdown("""
+    **Predictd** is a sports prediction laboratory using market-implied odds across 7 top European competitions. The system learns which leagues, prediction types, and confidence ranges perform best, then builds combinatorial bet slips optimized for weekly resolution.
 
-    st.markdown("### Markets Covered")
-    st.markdown("- **1X2** — Home / Draw / Away")
-    st.markdown("- **Double Chance** — 1X (Home or Draw), X2 (Draw or Away), 12 (Home or Away)")
-    st.markdown("- **Bet Slips** — Learning-optimized combinations (4 strategies × 5 sizes = 20 slips)")
+    #### Markets
+    - **1X2** — Home / Draw / Away
+    - **Double Chance** — 1X, X2, 12
+    - **Bet Slips** — 4 strategies × 5 sizes = 20 combinations per week
 
-    st.markdown("### Bet Slip Strategies")
-    st.markdown("- **top_mixed** — Best overall picks across H/D/A")
-    st.markdown("- **home_best** — Best home-win picks only")
-    st.markdown("- **away_best** — Best away-win picks only")
-    st.markdown("- **dc_best** — Best Double Chance picks (highest combined probability)")
+    #### Competitions
+    Premier League · La Liga · Bundesliga · Serie A · Ligue 1 · Champions League · Europa League
 
-    st.markdown("### Competitions")
-    st.markdown("- Premier League, La Liga, Bundesliga, Serie A, Ligue 1")
-    st.markdown("- Champions League, Europa League")
+    #### Architecture
+    1. **Data Pipeline** — 12 seasons × 5 domestic leagues
+    2. **Live Predictions** — Pinnacle odds (preferred), Betfair Exchange fallback
+    3. **Accuracy Tracking** — 1X2 + Double Chance + Bet Slips
+    4. **Adaptive Monitor** — rolling windows, trend detection, calibration alerts
+    5. **Bet Slip Builder** — dynamic week window, adaptive confidence floor
+    """)
 
-    st.markdown("### Model: V20")
-    st.markdown("- **Odds source:** Pinnacle (preferred), Betfair Exchange (fallback)")
-    st.markdown("- **Learning:** Weights update from historical accuracy per league/type/confidence")
-
-    st.markdown("### Commands")
+    st.markdown("#### Commands")
     st.code(
         "python src/predict_live.py        # Generate predictions\n"
         "python src/bet_slip_builder.py    # Build 20 bet slips\n"
-        "python src/track_accuracy.py      # Track accuracy + slips\n"
+        "python src/track_accuracy.py      # Compute accuracy\n"
+        "python src/fetch_multi_league.py  # Refresh results\n"
         "streamlit run dashboard.py        # Launch dashboard",
-        language="bash"
+        language="bash",
     )
