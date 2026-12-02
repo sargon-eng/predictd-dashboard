@@ -1,68 +1,63 @@
 {
-  "timestamp": "2026-11-23 17:24:52",
-  "overall_status": "excellent",
+  "timestamp": "2026-12-02 03:18:22",
+  "overall_status": "critical",
   "primary_window": "last_10",
-  "trend": "improving",
+  "trend": "stable",
   "windows": {
     "last_10": {
       "matches": 10,
-      "correct": 7,
-      "accuracy": 0.7
+      "correct": 4,
+      "accuracy": 0.4
     },
     "last_30": {
       "matches": 30,
-      "correct": 19,
-      "accuracy": 0.6333333333333333
+      "correct": 14,
+      "accuracy": 0.4666666666666667
     },
     "last_100": {
       "matches": 100,
-      "correct": 62,
-      "accuracy": 0.62
+      "correct": 52,
+      "accuracy": 0.52
     },
     "all_time": {
-      "matches": 269,
-      "correct": 161,
-      "accuracy": 0.5985130111524164
+      "matches": 365,
+      "correct": 209,
+      "accuracy": 0.5726027397260274
     }
   },
   "leagues": {
     "Premier League": {
-      "matches": 70,
-      "correct": 35,
-      "accuracy": 0.5
+      "matches": 90,
+      "correct": 43,
+      "accuracy": 0.4778
     },
     "Bundesliga": {
-      "matches": 45,
-      "correct": 28,
-      "accuracy": 0.6222
+      "matches": 63,
+      "correct": 36,
+      "accuracy": 0.5714
     },
     "La Liga": {
-      "matches": 50,
-      "correct": 29,
-      "accuracy": 0.58
+      "matches": 70,
+      "correct": 38,
+      "accuracy": 0.5429
     },
     "Ligue 1": {
-      "matches": 44,
-      "correct": 28,
-      "accuracy": 0.6364
+      "matches": 62,
+      "correct": 37,
+      "accuracy": 0.5968
     },
     "Serie A": {
-      "matches": 60,
-      "correct": 41,
-      "accuracy": 0.6833
+      "matches": 80,
+      "correct": 55,
+      "accuracy": 0.6875
     }
   },
   "calibration_issues": [],
   "alerts": [
     {
-      "level": "EXCELLENT",
-      "message": "Recent accuracy above 55% \u2014 model performing strongly",
-      "action": "No action needed"
-    },
-    {
-      "level": "INFO",
-      "message": "Accuracy is trending upward",
-      "action": "No action needed"
+      "level": "CRITICAL",
+      "message": "Recent accuracy is below 40% \u2014 model is failing",
+      "action": "Consider pausing predictions or retraining"
     }
   ]
 }

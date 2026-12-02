@@ -1,0 +1,101 @@
+slip_id,strategy,market,size,combined_prob,pick_num,Date,League,HomeTeam,AwayTeam,prediction,probability,score
+1,top_mixed,1x2,3,0.5759,1,2026-11-20,Bundesliga,Bayern Munich,FC Koln,H,0.898,1.3414
+1,top_mixed,1x2,3,0.5759,2,2026-11-21,Serie A,Como,Cagliari,H,0.7382,1.2923
+1,top_mixed,1x2,3,0.5759,3,2026-11-25,Champions League,Ath Madrid,Viking FK,H,0.8689,1.2168
+2,top_mixed,1x2,4,0.4086,1,2026-11-20,Bundesliga,Bayern Munich,FC Koln,H,0.898,1.3414
+2,top_mixed,1x2,4,0.4086,2,2026-11-21,Serie A,Como,Cagliari,H,0.7382,1.2923
+2,top_mixed,1x2,4,0.4086,3,2026-11-22,Serie A,Juventus,Venezia,H,0.7094,1.2418
+2,top_mixed,1x2,4,0.4086,4,2026-11-25,Champions League,Ath Madrid,Viking FK,H,0.8689,1.2168
+3,top_mixed,1x2,5,0.3347,1,2026-11-20,Bundesliga,Bayern Munich,FC Koln,H,0.898,1.3414
+3,top_mixed,1x2,5,0.3347,2,2026-11-21,Serie A,Como,Cagliari,H,0.7382,1.2923
+3,top_mixed,1x2,5,0.3347,3,2026-11-22,Serie A,Juventus,Venezia,H,0.7094,1.2418
+3,top_mixed,1x2,5,0.3347,4,2026-11-25,Champions League,Ath Madrid,Viking FK,H,0.8689,1.2168
+3,top_mixed,1x2,5,0.3347,5,2026-11-26,Europa League,Salzburg,FC Ararat-Armenia,H,0.8192,1.1473
+4,top_mixed,1x2,6,0.2344,1,2026-11-20,Bundesliga,Bayern Munich,FC Koln,H,0.898,1.3414
+4,top_mixed,1x2,6,0.2344,2,2026-11-21,Serie A,Como,Cagliari,H,0.7382,1.2923
+4,top_mixed,1x2,6,0.2344,3,2026-11-22,Serie A,Juventus,Venezia,H,0.7094,1.2418
+4,top_mixed,1x2,6,0.2344,4,2026-11-25,Champions League,Ath Madrid,Viking FK,H,0.8689,1.2168
+4,top_mixed,1x2,6,0.2344,5,2026-11-21,Serie A,Lazio,Lecce,H,0.7003,1.2259
+4,top_mixed,1x2,6,0.2344,6,2026-11-26,Europa League,Salzburg,FC Ararat-Armenia,H,0.8192,1.1473
+5,top_mixed,1x2,7,0.1884,1,2026-11-20,Bundesliga,Bayern Munich,FC Koln,H,0.898,1.3414
+5,top_mixed,1x2,7,0.1884,2,2026-11-21,Serie A,Como,Cagliari,H,0.7382,1.2923
+5,top_mixed,1x2,7,0.1884,3,2026-11-22,Serie A,Juventus,Venezia,H,0.7094,1.2418
+5,top_mixed,1x2,7,0.1884,4,2026-11-25,Champions League,Ath Madrid,Viking FK,H,0.8689,1.2168
+5,top_mixed,1x2,7,0.1884,5,2026-11-21,Serie A,Lazio,Lecce,H,0.7003,1.2259
+5,top_mixed,1x2,7,0.1884,6,2026-11-26,Europa League,Salzburg,FC Ararat-Armenia,H,0.8192,1.1473
+5,top_mixed,1x2,7,0.1884,7,2026-11-26,Europa League,Juventus,Omonoia FC,H,0.8037,1.1255
+6,home_best,1x2,3,0.5759,1,2026-11-20,Bundesliga,Bayern Munich,FC Koln,H,0.898,1.3414
+6,home_best,1x2,3,0.5759,2,2026-11-21,Serie A,Como,Cagliari,H,0.7382,1.2923
+6,home_best,1x2,3,0.5759,3,2026-11-25,Champions League,Ath Madrid,Viking FK,H,0.8689,1.2168
+7,home_best,1x2,4,0.4086,1,2026-11-20,Bundesliga,Bayern Munich,FC Koln,H,0.898,1.3414
+7,home_best,1x2,4,0.4086,2,2026-11-21,Serie A,Como,Cagliari,H,0.7382,1.2923
+7,home_best,1x2,4,0.4086,3,2026-11-22,Serie A,Juventus,Venezia,H,0.7094,1.2418
+7,home_best,1x2,4,0.4086,4,2026-11-25,Champions League,Ath Madrid,Viking FK,H,0.8689,1.2168
+8,home_best,1x2,5,0.327,1,2026-11-20,Bundesliga,Bayern Munich,FC Koln,H,0.898,1.3414
+8,home_best,1x2,5,0.327,2,2026-11-21,Serie A,Como,Cagliari,H,0.7382,1.2923
+8,home_best,1x2,5,0.327,3,2026-11-22,Serie A,Juventus,Venezia,H,0.7094,1.2418
+8,home_best,1x2,5,0.327,4,2026-11-25,Champions League,Ath Madrid,Viking FK,H,0.8689,1.2168
+8,home_best,1x2,5,0.327,5,2026-11-24,Champions League,Real Madrid,PSV Eindhoven,H,0.8004,1.121
+9,home_best,1x2,6,0.229,1,2026-11-20,Bundesliga,Bayern Munich,FC Koln,H,0.898,1.3414
+9,home_best,1x2,6,0.229,2,2026-11-21,Serie A,Como,Cagliari,H,0.7382,1.2923
+9,home_best,1x2,6,0.229,3,2026-11-22,Serie A,Juventus,Venezia,H,0.7094,1.2418
+9,home_best,1x2,6,0.229,4,2026-11-25,Champions League,Ath Madrid,Viking FK,H,0.8689,1.2168
+9,home_best,1x2,6,0.229,5,2026-11-21,Serie A,Lazio,Lecce,H,0.7003,1.2259
+9,home_best,1x2,6,0.229,6,2026-11-24,Champions League,Real Madrid,PSV Eindhoven,H,0.8004,1.121
+10,home_best,1x2,7,0.1667,1,2026-11-20,Bundesliga,Bayern Munich,FC Koln,H,0.898,1.3414
+10,home_best,1x2,7,0.1667,2,2026-11-21,Serie A,Como,Cagliari,H,0.7382,1.2923
+10,home_best,1x2,7,0.1667,3,2026-11-22,Serie A,Juventus,Venezia,H,0.7094,1.2418
+10,home_best,1x2,7,0.1667,4,2026-11-25,Champions League,Ath Madrid,Viking FK,H,0.8689,1.2168
+10,home_best,1x2,7,0.1667,5,2026-11-21,Serie A,Lazio,Lecce,H,0.7003,1.2259
+10,home_best,1x2,7,0.1667,6,2026-11-24,Champions League,Real Madrid,PSV Eindhoven,H,0.8004,1.121
+10,home_best,1x2,7,0.1667,7,2026-11-22,Ligue 1,Paris FC,Angers,H,0.728,1.1308
+11,away_best,1x2,3,0.4263,1,2026-11-21,Serie A,Parma,Roma,A,0.7382,1.0434
+11,away_best,1x2,3,0.4263,2,2026-11-25,Champions League,Sabah FK,Barcelona,A,0.8771,0.9917
+11,away_best,1x2,3,0.4263,3,2026-11-21,Ligue 1,Nice,Paris SG,A,0.6585,0.8258
+12,away_best,1x2,4,0.3273,1,2026-11-21,Serie A,Parma,Roma,A,0.7382,1.0434
+12,away_best,1x2,4,0.3273,2,2026-11-25,Champions League,Sabah FK,Barcelona,A,0.8771,0.9917
+12,away_best,1x2,4,0.3273,3,2026-11-24,Champions League,SK Slovan Bratislava,Betis,A,0.7678,0.8682
+12,away_best,1x2,4,0.3273,4,2026-11-21,Ligue 1,Nice,Paris SG,A,0.6585,0.8258
+13,away_best,1x2,5,0.2064,1,2026-11-21,Serie A,Parma,Roma,A,0.7382,1.0434
+13,away_best,1x2,5,0.2064,2,2026-11-25,Champions League,Sabah FK,Barcelona,A,0.8771,0.9917
+13,away_best,1x2,5,0.2064,3,2026-11-24,Champions League,SK Slovan Bratislava,Betis,A,0.7678,0.8682
+13,away_best,1x2,5,0.2064,4,2026-11-21,Ligue 1,Nice,Paris SG,A,0.6585,0.8258
+13,away_best,1x2,5,0.2064,5,2026-11-21,Bundesliga,Union Berlin,RB Leipzig,A,0.6306,0.7606
+14,away_best,1x2,6,0.1472,1,2026-11-21,Serie A,Parma,Roma,A,0.7382,1.0434
+14,away_best,1x2,6,0.1472,2,2026-11-25,Champions League,Sabah FK,Barcelona,A,0.8771,0.9917
+14,away_best,1x2,6,0.1472,3,2026-11-24,Champions League,SK Slovan Bratislava,Betis,A,0.7678,0.8682
+14,away_best,1x2,6,0.1472,4,2026-11-21,Ligue 1,Nice,Paris SG,A,0.6585,0.8258
+14,away_best,1x2,6,0.1472,5,2026-11-25,Champions League,Lille,Bayern Munich,A,0.7134,0.8067
+14,away_best,1x2,6,0.1472,6,2026-11-21,Bundesliga,Union Berlin,RB Leipzig,A,0.6306,0.7606
+15,away_best,1x2,7,0.0938,1,2026-11-21,Serie A,Parma,Roma,A,0.7382,1.0434
+15,away_best,1x2,7,0.0938,2,2026-11-25,Champions League,Sabah FK,Barcelona,A,0.8771,0.9917
+15,away_best,1x2,7,0.0938,3,2026-11-24,Champions League,SK Slovan Bratislava,Betis,A,0.7678,0.8682
+15,away_best,1x2,7,0.0938,4,2026-11-21,Ligue 1,Nice,Paris SG,A,0.6585,0.8258
+15,away_best,1x2,7,0.0938,5,2026-11-25,Champions League,Lille,Bayern Munich,A,0.7134,0.8067
+15,away_best,1x2,7,0.0938,6,2026-11-21,Bundesliga,Union Berlin,RB Leipzig,A,0.6306,0.7606
+15,away_best,1x2,7,0.0938,7,2026-11-26,Europa League,Viktoria Plzen,Benfica,A,0.6369,0.7202
+16,dc_best,dc,3,0.7796,1,2026-11-21,Serie A,Parma,Roma,X2,0.9018,1.9051
+16,dc_best,dc,3,0.7796,2,2026-11-20,Bundesliga,Bayern Munich,FC Koln,1X,0.9599,1.7304
+16,dc_best,dc,3,0.7796,3,2026-11-22,Ligue 1,Paris FC,Angers,1X,0.9006,1.688
+17,dc_best,dc,4,0.7022,1,2026-11-21,Serie A,Parma,Roma,X2,0.9018,1.9051
+17,dc_best,dc,4,0.7022,2,2026-11-21,Serie A,Como,Cagliari,1X,0.9007,1.9028
+17,dc_best,dc,4,0.7022,3,2026-11-20,Bundesliga,Bayern Munich,FC Koln,1X,0.9599,1.7304
+17,dc_best,dc,4,0.7022,4,2026-11-22,Ligue 1,Paris FC,Angers,1X,0.9006,1.688
+18,dc_best,dc,5,0.6082,1,2026-11-21,Serie A,Parma,Roma,X2,0.9018,1.9051
+18,dc_best,dc,5,0.6082,2,2026-11-21,Serie A,Como,Cagliari,1X,0.9007,1.9028
+18,dc_best,dc,5,0.6082,3,2026-11-20,Bundesliga,Bayern Munich,FC Koln,1X,0.9599,1.7304
+18,dc_best,dc,5,0.6082,4,2026-11-22,Ligue 1,Paris FC,Angers,1X,0.9006,1.688
+18,dc_best,dc,5,0.6082,5,2026-11-21,Ligue 1,Monaco,Auxerre,1X,0.8661,1.6235
+19,dc_best,dc,6,0.5385,1,2026-11-21,Serie A,Parma,Roma,X2,0.9018,1.9051
+19,dc_best,dc,6,0.5385,2,2026-11-21,Serie A,Como,Cagliari,1X,0.9007,1.9028
+19,dc_best,dc,6,0.5385,3,2026-11-22,Serie A,Juventus,Venezia,1X,0.8854,1.8705
+19,dc_best,dc,6,0.5385,4,2026-11-20,Bundesliga,Bayern Munich,FC Koln,1X,0.9599,1.7304
+19,dc_best,dc,6,0.5385,5,2026-11-22,Ligue 1,Paris FC,Angers,1X,0.9006,1.688
+19,dc_best,dc,6,0.5385,6,2026-11-21,Ligue 1,Monaco,Auxerre,1X,0.8661,1.6235
+20,dc_best,dc,7,0.5149,1,2026-11-21,Serie A,Parma,Roma,X2,0.9018,1.9051
+20,dc_best,dc,7,0.5149,2,2026-11-21,Serie A,Como,Cagliari,1X,0.9007,1.9028
+20,dc_best,dc,7,0.5149,3,2026-11-22,Serie A,Juventus,Venezia,1X,0.8854,1.8705
+20,dc_best,dc,7,0.5149,4,2026-11-20,Bundesliga,Bayern Munich,FC Koln,1X,0.9599,1.7304
+20,dc_best,dc,7,0.5149,5,2026-11-22,Ligue 1,Paris FC,Angers,1X,0.9006,1.688
+20,dc_best,dc,7,0.5149,6,2026-11-21,Ligue 1,Monaco,Auxerre,1X,0.8661,1.6235
+20,dc_best,dc,7,0.5149,7,2026-11-25,Champions League,Ath Madrid,Viking FK,1X,0.9562,1.6159
