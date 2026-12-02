@@ -1,101 +1,141 @@
-slip_id,strategy,market,size,combined_prob,pick_num,Date,League,HomeTeam,AwayTeam,prediction,probability,score
-1,top_mixed,1x2,3,0.5103,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
-1,top_mixed,1x2,3,0.5103,2,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
-1,top_mixed,1x2,3,0.5103,3,2026-12-04,Bundesliga,Bayern Munich,Paderborn,H,0.8106,0.9504
-2,top_mixed,1x2,4,0.3674,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
-2,top_mixed,1x2,4,0.3674,2,2026-12-05,Serie A,Napoli,Lecce,H,0.7263,1.1757
-2,top_mixed,1x2,4,0.3674,3,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
-2,top_mixed,1x2,4,0.3674,4,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
-3,top_mixed,1x2,5,0.2978,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
-3,top_mixed,1x2,5,0.2978,2,2026-12-05,Serie A,Napoli,Lecce,H,0.7263,1.1757
-3,top_mixed,1x2,5,0.2978,3,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
-3,top_mixed,1x2,5,0.2978,4,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
-3,top_mixed,1x2,5,0.2978,5,2026-12-04,Bundesliga,Bayern Munich,Paderborn,H,0.8106,0.9504
-4,top_mixed,1x2,6,0.1982,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
-4,top_mixed,1x2,6,0.1982,2,2026-12-05,Serie A,Napoli,Lecce,H,0.7263,1.1757
-4,top_mixed,1x2,6,0.1982,3,2026-12-06,Serie A,Juventus,Udinese,H,0.6656,1.0776
-4,top_mixed,1x2,6,0.1982,4,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
-4,top_mixed,1x2,6,0.1982,5,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
-4,top_mixed,1x2,6,0.1982,6,2026-12-04,Bundesliga,Bayern Munich,Paderborn,H,0.8106,0.9504
-5,top_mixed,1x2,7,0.1502,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
-5,top_mixed,1x2,7,0.1502,2,2026-12-05,Serie A,Napoli,Lecce,H,0.7263,1.1757
-5,top_mixed,1x2,7,0.1502,3,2026-12-06,Serie A,Juventus,Udinese,H,0.6656,1.0776
-5,top_mixed,1x2,7,0.1502,4,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
-5,top_mixed,1x2,7,0.1502,5,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
-5,top_mixed,1x2,7,0.1502,6,2026-12-04,Bundesliga,Bayern Munich,Paderborn,H,0.8106,0.9504
-5,top_mixed,1x2,7,0.1502,7,2026-12-05,Ligue 1,Monaco,Angers,H,0.7577,0.9621
-6,home_best,1x2,3,0.4811,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
-6,home_best,1x2,3,0.4811,2,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
-6,home_best,1x2,3,0.4811,3,2026-12-05,Ligue 1,Monaco,Angers,H,0.7577,0.9621
-7,home_best,1x2,4,0.3674,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
-7,home_best,1x2,4,0.3674,2,2026-12-05,Serie A,Napoli,Lecce,H,0.7263,1.1757
-7,home_best,1x2,4,0.3674,3,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
-7,home_best,1x2,4,0.3674,4,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
-8,home_best,1x2,5,0.2783,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
-8,home_best,1x2,5,0.2783,2,2026-12-05,Serie A,Napoli,Lecce,H,0.7263,1.1757
-8,home_best,1x2,5,0.2783,3,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
-8,home_best,1x2,5,0.2783,4,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
-8,home_best,1x2,5,0.2783,5,2026-12-05,Ligue 1,Monaco,Angers,H,0.7577,0.9621
-9,home_best,1x2,6,0.1853,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
-9,home_best,1x2,6,0.1853,2,2026-12-05,Serie A,Napoli,Lecce,H,0.7263,1.1757
-9,home_best,1x2,6,0.1853,3,2026-12-06,Serie A,Juventus,Udinese,H,0.6656,1.0776
-9,home_best,1x2,6,0.1853,4,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
-9,home_best,1x2,6,0.1853,5,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
-9,home_best,1x2,6,0.1853,6,2026-12-05,Ligue 1,Monaco,Angers,H,0.7577,0.9621
-10,home_best,1x2,7,0.1502,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
-10,home_best,1x2,7,0.1502,2,2026-12-05,Serie A,Napoli,Lecce,H,0.7263,1.1757
-10,home_best,1x2,7,0.1502,3,2026-12-06,Serie A,Juventus,Udinese,H,0.6656,1.0776
-10,home_best,1x2,7,0.1502,4,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
-10,home_best,1x2,7,0.1502,5,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
-10,home_best,1x2,7,0.1502,6,2026-12-05,Ligue 1,Monaco,Angers,H,0.7577,0.9621
-10,home_best,1x2,7,0.1502,7,2026-12-04,Bundesliga,Bayern Munich,Paderborn,H,0.8106,0.9504
-11,dc_best,dc,3,0.7791,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
-11,dc_best,dc,3,0.7791,2,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
-11,dc_best,dc,3,0.7791,3,2026-12-05,Ligue 1,Monaco,Angers,1X,0.909,1.5213
-12,dc_best,dc,4,0.7018,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
-12,dc_best,dc,4,0.7018,2,2026-12-05,Serie A,Napoli,Lecce,1X,0.8934,1.9061
-12,dc_best,dc,4,0.7018,3,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
-12,dc_best,dc,4,0.7018,4,2026-12-08,Champions League,Villarreal,Sabah FK,1X,0.9165,1.5488
-13,dc_best,dc,5,0.6379,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
-13,dc_best,dc,5,0.6379,2,2026-12-05,Serie A,Napoli,Lecce,1X,0.8934,1.9061
-13,dc_best,dc,5,0.6379,3,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
-13,dc_best,dc,5,0.6379,4,2026-12-08,Champions League,Villarreal,Sabah FK,1X,0.9165,1.5488
-13,dc_best,dc,5,0.6379,5,2026-12-05,Ligue 1,Monaco,Angers,1X,0.909,1.5213
-14,dc_best,dc,6,0.5551,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
-14,dc_best,dc,6,0.5551,2,2026-12-05,Serie A,Napoli,Lecce,1X,0.8934,1.9061
-14,dc_best,dc,6,0.5551,3,2026-12-06,Serie A,Juventus,Udinese,1X,0.8701,1.8565
-14,dc_best,dc,6,0.5551,4,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
-14,dc_best,dc,6,0.5551,5,2026-12-08,Champions League,Villarreal,Sabah FK,1X,0.9165,1.5488
-14,dc_best,dc,6,0.5551,6,2026-12-05,Ligue 1,Monaco,Angers,1X,0.909,1.5213
-15,dc_best,dc,7,0.4935,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
-15,dc_best,dc,7,0.4935,2,2026-12-05,Serie A,Napoli,Lecce,1X,0.8934,1.9061
-15,dc_best,dc,7,0.4935,3,2026-12-06,Serie A,Juventus,Udinese,1X,0.8701,1.8565
-15,dc_best,dc,7,0.4935,4,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
-15,dc_best,dc,7,0.4935,5,2026-12-08,Champions League,Villarreal,Sabah FK,1X,0.9165,1.5488
-15,dc_best,dc,7,0.4935,6,2026-12-05,Ligue 1,Monaco,Angers,1X,0.909,1.5213
-15,dc_best,dc,7,0.4935,7,2026-12-05,Ligue 1,Lens,Le Havre,1X,0.8892,1.4881
-16,dc_1x_best,dc,3,0.7791,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
-16,dc_1x_best,dc,3,0.7791,2,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
-16,dc_1x_best,dc,3,0.7791,3,2026-12-05,Ligue 1,Monaco,Angers,1X,0.909,1.5213
-17,dc_1x_best,dc,4,0.7018,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
-17,dc_1x_best,dc,4,0.7018,2,2026-12-05,Serie A,Napoli,Lecce,1X,0.8934,1.9061
-17,dc_1x_best,dc,4,0.7018,3,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
-17,dc_1x_best,dc,4,0.7018,4,2026-12-08,Champions League,Villarreal,Sabah FK,1X,0.9165,1.5488
-18,dc_1x_best,dc,5,0.6379,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
-18,dc_1x_best,dc,5,0.6379,2,2026-12-05,Serie A,Napoli,Lecce,1X,0.8934,1.9061
-18,dc_1x_best,dc,5,0.6379,3,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
-18,dc_1x_best,dc,5,0.6379,4,2026-12-08,Champions League,Villarreal,Sabah FK,1X,0.9165,1.5488
-18,dc_1x_best,dc,5,0.6379,5,2026-12-05,Ligue 1,Monaco,Angers,1X,0.909,1.5213
-19,dc_1x_best,dc,6,0.5551,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
-19,dc_1x_best,dc,6,0.5551,2,2026-12-05,Serie A,Napoli,Lecce,1X,0.8934,1.9061
-19,dc_1x_best,dc,6,0.5551,3,2026-12-06,Serie A,Juventus,Udinese,1X,0.8701,1.8565
-19,dc_1x_best,dc,6,0.5551,4,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
-19,dc_1x_best,dc,6,0.5551,5,2026-12-08,Champions League,Villarreal,Sabah FK,1X,0.9165,1.5488
-19,dc_1x_best,dc,6,0.5551,6,2026-12-05,Ligue 1,Monaco,Angers,1X,0.909,1.5213
-20,dc_1x_best,dc,7,0.4935,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
-20,dc_1x_best,dc,7,0.4935,2,2026-12-05,Serie A,Napoli,Lecce,1X,0.8934,1.9061
-20,dc_1x_best,dc,7,0.4935,3,2026-12-06,Serie A,Juventus,Udinese,1X,0.8701,1.8565
-20,dc_1x_best,dc,7,0.4935,4,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
-20,dc_1x_best,dc,7,0.4935,5,2026-12-08,Champions League,Villarreal,Sabah FK,1X,0.9165,1.5488
-20,dc_1x_best,dc,7,0.4935,6,2026-12-05,Ligue 1,Monaco,Angers,1X,0.909,1.5213
-20,dc_1x_best,dc,7,0.4935,7,2026-12-05,Ligue 1,Lens,Le Havre,1X,0.8892,1.4881
+slip_id,slip_category,strategy,market,size,combined_prob,pick_num,Date,League,HomeTeam,AwayTeam,prediction,probability,score
+1,regular,top_mixed,1x2,3,0.5103,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
+1,regular,top_mixed,1x2,3,0.5103,2,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
+1,regular,top_mixed,1x2,3,0.5103,3,2026-12-04,Bundesliga,Bayern Munich,Paderborn,H,0.8106,0.9504
+2,regular,top_mixed,1x2,4,0.3674,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
+2,regular,top_mixed,1x2,4,0.3674,2,2026-12-05,Serie A,Napoli,Lecce,H,0.7263,1.1757
+2,regular,top_mixed,1x2,4,0.3674,3,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
+2,regular,top_mixed,1x2,4,0.3674,4,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
+3,regular,top_mixed,1x2,5,0.2978,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
+3,regular,top_mixed,1x2,5,0.2978,2,2026-12-05,Serie A,Napoli,Lecce,H,0.7263,1.1757
+3,regular,top_mixed,1x2,5,0.2978,3,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
+3,regular,top_mixed,1x2,5,0.2978,4,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
+3,regular,top_mixed,1x2,5,0.2978,5,2026-12-04,Bundesliga,Bayern Munich,Paderborn,H,0.8106,0.9504
+4,regular,top_mixed,1x2,6,0.1982,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
+4,regular,top_mixed,1x2,6,0.1982,2,2026-12-05,Serie A,Napoli,Lecce,H,0.7263,1.1757
+4,regular,top_mixed,1x2,6,0.1982,3,2026-12-06,Serie A,Juventus,Udinese,H,0.6656,1.0776
+4,regular,top_mixed,1x2,6,0.1982,4,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
+4,regular,top_mixed,1x2,6,0.1982,5,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
+4,regular,top_mixed,1x2,6,0.1982,6,2026-12-04,Bundesliga,Bayern Munich,Paderborn,H,0.8106,0.9504
+5,regular,top_mixed,1x2,7,0.1502,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
+5,regular,top_mixed,1x2,7,0.1502,2,2026-12-05,Serie A,Napoli,Lecce,H,0.7263,1.1757
+5,regular,top_mixed,1x2,7,0.1502,3,2026-12-06,Serie A,Juventus,Udinese,H,0.6656,1.0776
+5,regular,top_mixed,1x2,7,0.1502,4,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
+5,regular,top_mixed,1x2,7,0.1502,5,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
+5,regular,top_mixed,1x2,7,0.1502,6,2026-12-04,Bundesliga,Bayern Munich,Paderborn,H,0.8106,0.9504
+5,regular,top_mixed,1x2,7,0.1502,7,2026-12-05,Ligue 1,Monaco,Angers,H,0.7577,0.9621
+6,regular,home_best,1x2,3,0.4811,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
+6,regular,home_best,1x2,3,0.4811,2,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
+6,regular,home_best,1x2,3,0.4811,3,2026-12-05,Ligue 1,Monaco,Angers,H,0.7577,0.9621
+7,regular,home_best,1x2,4,0.3674,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
+7,regular,home_best,1x2,4,0.3674,2,2026-12-05,Serie A,Napoli,Lecce,H,0.7263,1.1757
+7,regular,home_best,1x2,4,0.3674,3,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
+7,regular,home_best,1x2,4,0.3674,4,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
+8,regular,home_best,1x2,5,0.2783,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
+8,regular,home_best,1x2,5,0.2783,2,2026-12-05,Serie A,Napoli,Lecce,H,0.7263,1.1757
+8,regular,home_best,1x2,5,0.2783,3,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
+8,regular,home_best,1x2,5,0.2783,4,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
+8,regular,home_best,1x2,5,0.2783,5,2026-12-05,Ligue 1,Monaco,Angers,H,0.7577,0.9621
+9,regular,home_best,1x2,6,0.1853,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
+9,regular,home_best,1x2,6,0.1853,2,2026-12-05,Serie A,Napoli,Lecce,H,0.7263,1.1757
+9,regular,home_best,1x2,6,0.1853,3,2026-12-06,Serie A,Juventus,Udinese,H,0.6656,1.0776
+9,regular,home_best,1x2,6,0.1853,4,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
+9,regular,home_best,1x2,6,0.1853,5,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
+9,regular,home_best,1x2,6,0.1853,6,2026-12-05,Ligue 1,Monaco,Angers,H,0.7577,0.9621
+10,regular,home_best,1x2,7,0.1502,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
+10,regular,home_best,1x2,7,0.1502,2,2026-12-05,Serie A,Napoli,Lecce,H,0.7263,1.1757
+10,regular,home_best,1x2,7,0.1502,3,2026-12-06,Serie A,Juventus,Udinese,H,0.6656,1.0776
+10,regular,home_best,1x2,7,0.1502,4,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
+10,regular,home_best,1x2,7,0.1502,5,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
+10,regular,home_best,1x2,7,0.1502,6,2026-12-05,Ligue 1,Monaco,Angers,H,0.7577,0.9621
+10,regular,home_best,1x2,7,0.1502,7,2026-12-04,Bundesliga,Bayern Munich,Paderborn,H,0.8106,0.9504
+11,regular,dc_best,dc,3,0.7791,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
+11,regular,dc_best,dc,3,0.7791,2,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
+11,regular,dc_best,dc,3,0.7791,3,2026-12-05,Ligue 1,Monaco,Angers,1X,0.909,1.5213
+12,regular,dc_best,dc,4,0.7018,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
+12,regular,dc_best,dc,4,0.7018,2,2026-12-05,Serie A,Napoli,Lecce,1X,0.8934,1.9061
+12,regular,dc_best,dc,4,0.7018,3,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
+12,regular,dc_best,dc,4,0.7018,4,2026-12-08,Champions League,Villarreal,Sabah FK,1X,0.9165,1.5488
+13,regular,dc_best,dc,5,0.6379,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
+13,regular,dc_best,dc,5,0.6379,2,2026-12-05,Serie A,Napoli,Lecce,1X,0.8934,1.9061
+13,regular,dc_best,dc,5,0.6379,3,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
+13,regular,dc_best,dc,5,0.6379,4,2026-12-08,Champions League,Villarreal,Sabah FK,1X,0.9165,1.5488
+13,regular,dc_best,dc,5,0.6379,5,2026-12-05,Ligue 1,Monaco,Angers,1X,0.909,1.5213
+14,regular,dc_best,dc,6,0.5551,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
+14,regular,dc_best,dc,6,0.5551,2,2026-12-05,Serie A,Napoli,Lecce,1X,0.8934,1.9061
+14,regular,dc_best,dc,6,0.5551,3,2026-12-06,Serie A,Juventus,Udinese,1X,0.8701,1.8565
+14,regular,dc_best,dc,6,0.5551,4,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
+14,regular,dc_best,dc,6,0.5551,5,2026-12-08,Champions League,Villarreal,Sabah FK,1X,0.9165,1.5488
+14,regular,dc_best,dc,6,0.5551,6,2026-12-05,Ligue 1,Monaco,Angers,1X,0.909,1.5213
+15,regular,dc_best,dc,7,0.4935,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
+15,regular,dc_best,dc,7,0.4935,2,2026-12-05,Serie A,Napoli,Lecce,1X,0.8934,1.9061
+15,regular,dc_best,dc,7,0.4935,3,2026-12-06,Serie A,Juventus,Udinese,1X,0.8701,1.8565
+15,regular,dc_best,dc,7,0.4935,4,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
+15,regular,dc_best,dc,7,0.4935,5,2026-12-08,Champions League,Villarreal,Sabah FK,1X,0.9165,1.5488
+15,regular,dc_best,dc,7,0.4935,6,2026-12-05,Ligue 1,Monaco,Angers,1X,0.909,1.5213
+15,regular,dc_best,dc,7,0.4935,7,2026-12-05,Ligue 1,Lens,Le Havre,1X,0.8892,1.4881
+16,regular,dc_1x_best,dc,3,0.7791,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
+16,regular,dc_1x_best,dc,3,0.7791,2,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
+16,regular,dc_1x_best,dc,3,0.7791,3,2026-12-05,Ligue 1,Monaco,Angers,1X,0.909,1.5213
+17,regular,dc_1x_best,dc,4,0.7018,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
+17,regular,dc_1x_best,dc,4,0.7018,2,2026-12-05,Serie A,Napoli,Lecce,1X,0.8934,1.9061
+17,regular,dc_1x_best,dc,4,0.7018,3,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
+17,regular,dc_1x_best,dc,4,0.7018,4,2026-12-08,Champions League,Villarreal,Sabah FK,1X,0.9165,1.5488
+18,regular,dc_1x_best,dc,5,0.6379,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
+18,regular,dc_1x_best,dc,5,0.6379,2,2026-12-05,Serie A,Napoli,Lecce,1X,0.8934,1.9061
+18,regular,dc_1x_best,dc,5,0.6379,3,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
+18,regular,dc_1x_best,dc,5,0.6379,4,2026-12-08,Champions League,Villarreal,Sabah FK,1X,0.9165,1.5488
+18,regular,dc_1x_best,dc,5,0.6379,5,2026-12-05,Ligue 1,Monaco,Angers,1X,0.909,1.5213
+19,regular,dc_1x_best,dc,6,0.5551,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
+19,regular,dc_1x_best,dc,6,0.5551,2,2026-12-05,Serie A,Napoli,Lecce,1X,0.8934,1.9061
+19,regular,dc_1x_best,dc,6,0.5551,3,2026-12-06,Serie A,Juventus,Udinese,1X,0.8701,1.8565
+19,regular,dc_1x_best,dc,6,0.5551,4,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
+19,regular,dc_1x_best,dc,6,0.5551,5,2026-12-08,Champions League,Villarreal,Sabah FK,1X,0.9165,1.5488
+19,regular,dc_1x_best,dc,6,0.5551,6,2026-12-05,Ligue 1,Monaco,Angers,1X,0.909,1.5213
+20,regular,dc_1x_best,dc,7,0.4935,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
+20,regular,dc_1x_best,dc,7,0.4935,2,2026-12-05,Serie A,Napoli,Lecce,1X,0.8934,1.9061
+20,regular,dc_1x_best,dc,7,0.4935,3,2026-12-06,Serie A,Juventus,Udinese,1X,0.8701,1.8565
+20,regular,dc_1x_best,dc,7,0.4935,4,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
+20,regular,dc_1x_best,dc,7,0.4935,5,2026-12-08,Champions League,Villarreal,Sabah FK,1X,0.9165,1.5488
+20,regular,dc_1x_best,dc,7,0.4935,6,2026-12-05,Ligue 1,Monaco,Angers,1X,0.909,1.5213
+20,regular,dc_1x_best,dc,7,0.4935,7,2026-12-05,Ligue 1,Lens,Le Havre,1X,0.8892,1.4881
+21,mega,top_mixed,1x2,8,0.1367,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
+21,mega,top_mixed,1x2,8,0.1367,2,2026-12-13,Serie A,Inter,Torino,H,0.7732,1.2517
+21,mega,top_mixed,1x2,8,0.1367,3,2026-12-05,Serie A,Napoli,Lecce,H,0.7263,1.1757
+21,mega,top_mixed,1x2,8,0.1367,4,2026-12-14,Serie A,Juventus,Monza,H,0.7118,1.1523
+21,mega,top_mixed,1x2,8,0.1367,5,2026-12-10,Europa League,Benfica,OFI Crete,H,0.8468,1.0858
+21,mega,top_mixed,1x2,8,0.1367,6,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
+21,mega,top_mixed,1x2,8,0.1367,7,2026-12-10,Europa League,Bournemouth,Viktoria Plzen,H,0.7983,1.0237
+21,mega,top_mixed,1x2,8,0.1367,8,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
+22,mega,top_mixed,1x2,12,0.0553,1,2026-12-06,Serie A,Milan,Parma,H,0.7902,1.2792
+22,mega,top_mixed,1x2,12,0.0553,2,2026-12-13,Serie A,Inter,Torino,H,0.7732,1.2517
+22,mega,top_mixed,1x2,12,0.0553,3,2026-12-05,Serie A,Napoli,Lecce,H,0.7263,1.1757
+22,mega,top_mixed,1x2,12,0.0553,4,2026-12-14,Serie A,Juventus,Monza,H,0.7118,1.1523
+22,mega,top_mixed,1x2,12,0.0553,5,2026-12-10,Europa League,Benfica,OFI Crete,H,0.8468,1.0858
+22,mega,top_mixed,1x2,12,0.0553,6,2026-12-08,Champions League,Bayern Munich,Slavia Praha,H,0.8036,1.0304
+22,mega,top_mixed,1x2,12,0.0553,7,2026-12-10,Europa League,Bournemouth,Viktoria Plzen,H,0.7983,1.0237
+22,mega,top_mixed,1x2,12,0.0553,8,2026-12-08,Champions League,Villarreal,Sabah FK,H,0.7966,1.0215
+22,mega,top_mixed,1x2,12,0.0553,9,2026-12-10,Europa League,Sociedad,Torreense,H,0.7776,0.9971
+22,mega,top_mixed,1x2,12,0.0553,10,2026-12-05,Ligue 1,Monaco,Angers,H,0.7577,0.9621
+22,mega,top_mixed,1x2,12,0.0553,11,2026-12-04,Bundesliga,Bayern Munich,Paderborn,H,0.8106,0.9504
+22,mega,top_mixed,1x2,12,0.0553,12,2026-12-05,La Liga,Barcelona,Celta,H,0.847,0.8999
+23,mega,dc_best,dc,8,0.5009,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
+23,mega,dc_best,dc,8,0.5009,2,2026-12-13,Serie A,Inter,Torino,1X,0.9105,1.9427
+23,mega,dc_best,dc,8,0.5009,3,2026-12-05,Serie A,Napoli,Lecce,1X,0.8934,1.9061
+23,mega,dc_best,dc,8,0.5009,4,2026-12-14,Serie A,Juventus,Monza,1X,0.8865,1.8914
+23,mega,dc_best,dc,8,0.5009,5,2026-12-10,Europa League,Benfica,OFI Crete,1X,0.9438,1.5951
+23,mega,dc_best,dc,8,0.5009,6,2026-12-10,Europa League,Sociedad,Torreense,1X,0.9368,1.5832
+23,mega,dc_best,dc,8,0.5009,7,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
+23,mega,dc_best,dc,8,0.5009,8,2026-12-08,Champions League,Villarreal,Sabah FK,1X,0.9165,1.5488
+24,mega,dc_best,dc,12,0.3286,1,2026-12-06,Serie A,Milan,Parma,1X,0.9287,1.9815
+24,mega,dc_best,dc,12,0.3286,2,2026-12-13,Serie A,Inter,Torino,1X,0.9105,1.9427
+24,mega,dc_best,dc,12,0.3286,3,2026-12-05,Serie A,Napoli,Lecce,1X,0.8934,1.9061
+24,mega,dc_best,dc,12,0.3286,4,2026-12-14,Serie A,Juventus,Monza,1X,0.8865,1.8914
+24,mega,dc_best,dc,12,0.3286,5,2026-12-10,Europa League,Benfica,OFI Crete,1X,0.9438,1.5951
+24,mega,dc_best,dc,12,0.3286,6,2026-12-10,Europa League,Sociedad,Torreense,1X,0.9368,1.5832
+24,mega,dc_best,dc,12,0.3286,7,2026-12-08,Champions League,Bayern Munich,Slavia Praha,1X,0.923,1.5598
+24,mega,dc_best,dc,12,0.3286,8,2026-12-08,Champions League,Villarreal,Sabah FK,1X,0.9165,1.5488
+24,mega,dc_best,dc,12,0.3286,9,2026-12-10,Europa League,Bournemouth,Viktoria Plzen,1X,0.92,1.5547
+24,mega,dc_best,dc,12,0.3286,10,2026-12-05,Ligue 1,Monaco,Angers,1X,0.909,1.5213
+24,mega,dc_best,dc,12,0.3286,11,2026-12-10,Europa League,Hapoel Be'er Sheva,Juventus,X2,0.8823,1.4911
+24,mega,dc_best,dc,12,0.3286,12,2026-12-05,Ligue 1,Lens,Le Havre,1X,0.8892,1.4881

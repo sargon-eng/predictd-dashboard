@@ -3,6 +3,7 @@ Predictd - Futuristic Glassmorphism Styles
 """
 
 import streamlit as st
+import pandas as pd
 
 
 CSS = """
@@ -26,7 +27,6 @@ CSS = """
     --grid-color: rgba(0, 229, 255, 0.025);
 }
 
-/* ==== GLOBAL ==== */
 .stApp {
     background:
         radial-gradient(ellipse at 0% 0%, rgba(0, 229, 255, 0.08) 0%, transparent 45%),
@@ -475,11 +475,12 @@ CSS = """
 .match-bar.d { background: linear-gradient(90deg, var(--amber), #E09510); }
 .match-bar.a { background: linear-gradient(90deg, var(--danger), #E02A5A); }
 
-/* ==== SLIP ROW ==== */
+/* ==== SLIP ROW (with date column) ==== */
 .slip-pick-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: 20px 78px 100px 1fr 44px 40px;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     padding: 10px 14px;
     background: rgba(255, 255, 255, 0.02);
     border-radius: 8px;
@@ -494,6 +495,14 @@ CSS = """
     color: var(--text-muted);
     width: 14px;
     text-align: center;
+}
+.slip-pick-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 .slip-pick-league {
     font-family: 'JetBrains Mono', monospace;
@@ -520,13 +529,47 @@ CSS = """
     border-radius: 4px;
     background: rgba(0, 229, 255, 0.1);
     letter-spacing: 0.08em;
+    text-align: center;
 }
 .slip-pick-prob {
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     color: var(--text-muted);
-    min-width: 44px;
+    min-width: 40px;
     text-align: right;
+}
+
+/* ==== MEGA WEEKLY SLIPS ==== */
+.mega-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    background: rgba(255, 176, 32, 0.15);
+    border: 1px solid rgba(255, 176, 32, 0.4);
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    color: #FFB020;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+.mega-odds {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #FFB020;
+    line-height: 1;
+    margin: 6px 0;
+}
+.mega-subline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
 }
 
 /* ==== EXPANDER ==== */
@@ -842,14 +885,21 @@ def render_match_row(row, market_view="Both (1X2 + DC)"):
     _html(html)
 
 
-def render_slip_pick(row):
-    html = (
+def render_slip_pick(row, category="regular"):
+    """Render a single slip pick row with date included."""
+    date_str = ""
+    try:
+        date_str = pd.to_datetime(row["Date"]).strftime("%a %b %d")
+    except Exception:
+        date_str = ""
+
+    _html(
         f'<div class="slip-pick-row">'
         f'<span class="slip-pick-num">{int(row["pick_num"])}</span>'
+        f'<span class="slip-pick-date">{date_str}</span>'
         f'<span class="slip-pick-league">{row["League"]}</span>'
         f'<span class="slip-pick-teams">{row["HomeTeam"]} vs {row["AwayTeam"]}</span>'
         f'<span class="slip-pick-badge">{row["prediction"]}</span>'
         f'<span class="slip-pick-prob">{row["probability"]*100:.0f}%</span>'
         f'</div>'
     )
-    _html(html)

@@ -331,37 +331,89 @@ with tab_pred:
 
 
 # ============================================================================
-# TAB 2 — BET SLIPS
+# TAB 2 — BET SLIPS (Regular + Mega)
 # ============================================================================
 
 with tab_slips:
     if slips.empty:
         st.warning("No bet slips available. Run `python src/bet_slip_builder.py`.")
     else:
-        section_block("02 // SLIPS", "Learning-Optimized Combinations")
+        # Split regular vs mega
+        if 'slip_category' in slips.columns:
+            regular_slips = slips[slips['slip_category'] == 'regular']
+            mega_slips = slips[slips['slip_category'] == 'mega']
+        else:
+            regular_slips = slips
+            mega_slips = pd.DataFrame()
 
         strat_desc = {
             'top_mixed': '🏆 Best Overall',
-    'home_best': '🏠 Best Home',
-    'dc_best': '🛡️ Best Double Chance',
-    'dc_1x_best': '🔒 Safest DC (1X Only)',
+            'home_best': '🏠 Best Home',
+            'dc_best': '🛡️ Best Double Chance',
+            'dc_1x_best': '🔒 Safest DC (1X Only)',
         }
+
+        # ============================================================
+        # SECTION 1 — MEGA WEEKLY SLIPS
+        # ============================================================
+        if not mega_slips.empty:
+            section_block("02 // MEGA", "🚀 Mega Weekly Slips")
+            st.caption("High-odds accumulators spanning 2 weekends · 8-fold and 12-fold")
+
+            for strat in sorted(mega_slips['strategy'].unique()):
+                sd = mega_slips[mega_slips['strategy'] == strat]
+                for sid in sorted(sd['slip_id'].unique()):
+                    sdata = sd[sd['slip_id'] == sid]
+                    if sdata.empty:
+                        continue
+                    size = int(sdata['size'].iloc[0])
+                    comb = float(sdata['combined_prob'].iloc[0])
+                    odds = 1 / comb
+                    leagues = sorted(sdata['League'].unique())
+                    dates = sorted(sdata['Date'].unique())
+                    first_date = pd.to_datetime(dates[0]).strftime('%b %d') if dates else '?'
+                    last_date = pd.to_datetime(dates[-1]).strftime('%b %d') if dates else '?'
+
+                    with st.expander(
+                        f"🚀 MEGA #{sid} · {strat.upper()} · {size}-FOLD · **{odds:.1f}x** · {comb*100:.2f}% · {first_date}→{last_date}",
+                        expanded=False,
+                    ):
+                        st.markdown(
+                            f'<div class="mega-badge">MEGA WEEKLY</div>'
+                            f'<div class="mega-odds">{odds:.1f}x</div>'
+                            f'<div class="mega-subline">{size} PICKS · {comb*100:.2f}% COMBINED · {len(leagues)} LEAGUES</div>',
+                            unsafe_allow_html=True,
+                        )
+                        for _, row in sdata.sort_values('pick_num').iterrows():
+                            render_slip_pick(row, category="mega")
+
+            st.markdown("<br>", unsafe_allow_html=True)
+
+        # ============================================================
+        # SECTION 2 — REGULAR SLIPS
+        # ============================================================
+        section_block("02.1 // REGULAR", "Learning-Optimized Combinations")
 
         fc1, fc2 = st.columns(2)
         with fc1:
             strat_filter = st.multiselect(
                 "STRATEGY",
-                sorted(slips['strategy'].unique()),
-                sorted(slips['strategy'].unique()),
+                sorted(regular_slips['strategy'].unique()),
+                sorted(regular_slips['strategy'].unique()),
+                key="dash_strat_filter",
             )
         with fc2:
             mkt_filter = st.multiselect(
                 "MARKET",
-                sorted(slips['market'].unique()),
-                sorted(slips['market'].unique()),
+                sorted(regular_slips['market'].unique()),
+                sorted(regular_slips['market'].unique()),
+                key="dash_mkt_filter",
             )
 
-        fs = slips[slips['strategy'].isin(strat_filter) & slips['market'].isin(mkt_filter)]
+        fs = regular_slips[
+            regular_slips['strategy'].isin(strat_filter) &
+            regular_slips['market'].isin(mkt_filter)
+        ]
 
         for strat in sorted(fs['strategy'].unique()):
             sd = fs[fs['strategy'] == strat]
@@ -386,7 +438,11 @@ with tab_slips:
                     for _, row in sdata.sort_values('pick_num').iterrows():
                         render_slip_pick(row)
 
+        # ============================================================
+        # SECTION 3 — SLIP ACCURACY
+        # ============================================================
         section_block("02.5 // SLIP RECORD", "Historical Performance")
+
         if slip_acc.empty:
             st.info("No fully-played slips yet.")
         else:
@@ -415,17 +471,17 @@ with tab_slips:
                 st.success(f"✅ Well-calibrated (gap {gap:+.1f} pp)")
 
             strat_stats = []
-            for s in ['top_mixed', 'home_best', 'away_best', 'dc_best']:
+            for s in ['top_mixed', 'home_best', 'dc_best', 'dc_1x_best']:
                 sub = slip_acc[slip_acc['strategy'] == s]
                 if len(sub) == 0:
                     continue
                 strat_stats.append({'strategy': s, 'rate': (sub['outcome'] == 'WIN').mean() * 100})
             if strat_stats:
-                df = pd.DataFrame(strat_stats)
+                df_stats = pd.DataFrame(strat_stats)
                 fig = px.bar(
-                    df, x='strategy', y='rate', color='strategy',
+                    df_stats, x='strategy', y='rate', color='strategy',
                     color_discrete_sequence=['#00E5FF', '#7C4DFF', '#00FFA3', '#FFB020'],
-                    text=df['rate'].apply(lambda x: f"{x:.0f}%"),
+                    text=df_stats['rate'].apply(lambda x: f"{x:.0f}%"),
                 )
                 fig.update_traces(textposition='outside', marker_line_width=0)
                 fig.update_layout(**chart_theme(280, "Win Rate by Strategy"), showlegend=False)
@@ -598,7 +654,7 @@ with tab_about:
     #### Markets
     - **1X2** — Home / Draw / Away
     - **Double Chance** — 1X, X2, 12
-    - **Bet Slips** — 4 strategies × 5 sizes = 20 combinations per week
+    - **Bet Slips** — 20 regular (4 strategies × 5 sizes) + 4 Mega Weekly (high-odds, 14-day window)
 
     #### Competitions
     Premier League · La Liga · Bundesliga · Serie A · Ligue 1 · Champions League · Europa League
@@ -608,13 +664,13 @@ with tab_about:
     2. **Live Predictions** — Pinnacle odds (preferred), Betfair Exchange fallback
     3. **Accuracy Tracking** — 1X2 + Double Chance + Bet Slips
     4. **Adaptive Monitor** — rolling windows, trend detection, calibration alerts
-    5. **Bet Slip Builder** — dynamic week window, adaptive confidence floor
+    5. **Bet Slip Builder** — dynamic window, adaptive confidence, mega accumulators
     """)
 
     st.markdown("#### Commands")
     st.code(
         "python src/predict_live.py        # Generate predictions\n"
-        "python src/bet_slip_builder.py    # Build 20 bet slips\n"
+        "python src/bet_slip_builder.py    # Build 20 regular + 4 mega slips\n"
         "python src/track_accuracy.py      # Compute accuracy\n"
         "python src/fetch_multi_league.py  # Refresh results\n"
         "streamlit run dashboard.py        # Launch dashboard",
