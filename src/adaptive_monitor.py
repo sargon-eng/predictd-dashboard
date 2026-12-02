@@ -33,7 +33,7 @@ THRESHOLDS = {
 CALIBRATION_GAP_WARNING = 0.15
 
 # Minimum matches for a group to be evaluated
-MIN_MATCHES_FOR_SIGNAL = 10
+MIN_MATCHES_FOR_SIGNAL = 30
 
 # Trend thresholds: require this much change to call it improving/worsening
 # Wider than before to avoid false alarms from weekend clustering

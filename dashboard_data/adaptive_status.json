@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-02 03:18:22",
-  "overall_status": "critical",
-  "primary_window": "last_10",
+  "timestamp": "2026-12-02 03:34:38",
+  "overall_status": "warning",
+  "primary_window": "last_30",
   "trend": "stable",
   "windows": {
     "last_10": {
@@ -55,9 +55,9 @@
   "calibration_issues": [],
   "alerts": [
     {
-      "level": "CRITICAL",
-      "message": "Recent accuracy is below 40% \u2014 model is failing",
-      "action": "Consider pausing predictions or retraining"
+      "level": "WARNING",
+      "message": "Recent accuracy is below 50% \u2014 model underperforming",
+      "action": "Monitor closely for next 20 matches"
     }
   ]
 }
