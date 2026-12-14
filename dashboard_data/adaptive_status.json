@@ -1,63 +1,68 @@
 {
-  "timestamp": "2026-12-02 03:34:38",
-  "overall_status": "warning",
+  "timestamp": "2026-12-14 15:52:14",
+  "overall_status": "good",
   "primary_window": "last_30",
-  "trend": "stable",
+  "trend": "improving",
   "windows": {
     "last_10": {
       "matches": 10,
-      "correct": 4,
-      "accuracy": 0.4
+      "correct": 7,
+      "accuracy": 0.7
     },
     "last_30": {
       "matches": 30,
-      "correct": 14,
-      "accuracy": 0.4666666666666667
+      "correct": 16,
+      "accuracy": 0.5333333333333333
     },
     "last_100": {
       "matches": 100,
-      "correct": 52,
-      "accuracy": 0.52
+      "correct": 49,
+      "accuracy": 0.49
     },
     "all_time": {
-      "matches": 365,
-      "correct": 209,
-      "accuracy": 0.5726027397260274
+      "matches": 425,
+      "correct": 238,
+      "accuracy": 0.56
     }
   },
   "leagues": {
     "Premier League": {
-      "matches": 90,
-      "correct": 43,
-      "accuracy": 0.4778
+      "matches": 109,
+      "correct": 50,
+      "accuracy": 0.4587
     },
     "Bundesliga": {
-      "matches": 63,
-      "correct": 36,
-      "accuracy": 0.5714
+      "matches": 72,
+      "correct": 41,
+      "accuracy": 0.5694
     },
     "La Liga": {
-      "matches": 70,
-      "correct": 38,
-      "accuracy": 0.5429
+      "matches": 83,
+      "correct": 46,
+      "accuracy": 0.5542
     },
     "Ligue 1": {
-      "matches": 62,
-      "correct": 37,
-      "accuracy": 0.5968
+      "matches": 71,
+      "correct": 42,
+      "accuracy": 0.5915
     },
     "Serie A": {
-      "matches": 80,
-      "correct": 55,
-      "accuracy": 0.6875
+      "matches": 90,
+      "correct": 59,
+      "accuracy": 0.6556
     }
   },
   "calibration_issues": [],
   "alerts": [
     {
-      "level": "WARNING",
-      "message": "Recent accuracy is below 50% \u2014 model underperforming",
-      "action": "Monitor closely for next 20 matches"
+      "level": "GOOD",
+      "message": "Recent accuracy is in a healthy range",
+      "action": "No action needed"
+    },
+    {
+      "level": "INFO",
+      "message": "Accuracy is trending upward",
+      "action": "No action needed"
     }
   ]
 }

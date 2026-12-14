@@ -1,0 +1,141 @@
+slip_id,slip_category,strategy,market,size,combined_prob,pick_num,Date,League,HomeTeam,AwayTeam,prediction,probability,score
+1,regular,top_mixed,1x2,3,0.4412,1,2026-12-14,Serie A,Juventus,Monza,H,0.7085,1.033
+1,regular,top_mixed,1x2,3,0.4412,2,2026-12-19,La Liga,Barcelona,Sociedad,H,0.8659,0.9336
+1,regular,top_mixed,1x2,3,0.4412,3,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,H,0.7191,0.8163
+2,regular,top_mixed,1x2,4,0.3283,1,2026-12-14,Serie A,Juventus,Monza,H,0.7085,1.033
+2,regular,top_mixed,1x2,4,0.3283,2,2026-12-19,La Liga,Barcelona,Sociedad,H,0.8659,0.9336
+2,regular,top_mixed,1x2,4,0.3283,3,2026-12-18,Serie A,Lecce,Inter,A,0.7442,0.8427
+2,regular,top_mixed,1x2,4,0.3283,4,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,H,0.7191,0.8163
+3,regular,top_mixed,1x2,5,0.2181,1,2026-12-14,Serie A,Juventus,Monza,H,0.7085,1.033
+3,regular,top_mixed,1x2,5,0.2181,2,2026-12-19,La Liga,Barcelona,Sociedad,H,0.8659,0.9336
+3,regular,top_mixed,1x2,5,0.2181,3,2026-12-18,Serie A,Lecce,Inter,A,0.7442,0.8427
+3,regular,top_mixed,1x2,5,0.2181,4,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,H,0.7191,0.8163
+3,regular,top_mixed,1x2,5,0.2181,5,2026-12-19,Bundesliga,Leverkusen,Ein Frankfurt,H,0.6644,0.7543
+4,regular,top_mixed,1x2,6,0.1749,1,2026-12-14,Serie A,Juventus,Monza,H,0.7085,1.033
+4,regular,top_mixed,1x2,6,0.1749,2,2026-12-19,La Liga,Barcelona,Sociedad,H,0.8659,0.9336
+4,regular,top_mixed,1x2,6,0.1749,3,2026-12-18,Serie A,Lecce,Inter,A,0.7442,0.8427
+4,regular,top_mixed,1x2,6,0.1749,4,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,H,0.7191,0.8163
+4,regular,top_mixed,1x2,6,0.1749,5,2026-12-19,Bundesliga,Leverkusen,Ein Frankfurt,H,0.6644,0.7543
+4,regular,top_mixed,1x2,6,0.1749,6,2026-12-19,Premier League,Man City,Hull,H,0.8016,0.7012
+5,regular,top_mixed,1x2,7,0.1088,1,2026-12-14,Serie A,Juventus,Monza,H,0.7085,1.033
+5,regular,top_mixed,1x2,7,0.1088,2,2026-12-19,La Liga,Barcelona,Sociedad,H,0.8659,0.9336
+5,regular,top_mixed,1x2,7,0.1088,3,2026-12-18,Serie A,Lecce,Inter,A,0.7442,0.8427
+5,regular,top_mixed,1x2,7,0.1088,4,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,H,0.7191,0.8163
+5,regular,top_mixed,1x2,7,0.1088,5,2026-12-19,Bundesliga,Leverkusen,Ein Frankfurt,H,0.6644,0.7543
+5,regular,top_mixed,1x2,7,0.1088,6,2026-12-19,Premier League,Man City,Hull,H,0.8016,0.7012
+5,regular,top_mixed,1x2,7,0.1088,7,2026-12-19,La Liga,Sevilla,Santander,H,0.6225,0.6712
+6,regular,home_best,1x2,3,0.4412,1,2026-12-14,Serie A,Juventus,Monza,H,0.7085,1.033
+6,regular,home_best,1x2,3,0.4412,2,2026-12-19,La Liga,Barcelona,Sociedad,H,0.8659,0.9336
+6,regular,home_best,1x2,3,0.4412,3,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,H,0.7191,0.8163
+7,regular,home_best,1x2,4,0.2931,1,2026-12-14,Serie A,Juventus,Monza,H,0.7085,1.033
+7,regular,home_best,1x2,4,0.2931,2,2026-12-19,La Liga,Barcelona,Sociedad,H,0.8659,0.9336
+7,regular,home_best,1x2,4,0.2931,3,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,H,0.7191,0.8163
+7,regular,home_best,1x2,4,0.2931,4,2026-12-19,Bundesliga,Leverkusen,Ein Frankfurt,H,0.6644,0.7543
+8,regular,home_best,1x2,5,0.235,1,2026-12-14,Serie A,Juventus,Monza,H,0.7085,1.033
+8,regular,home_best,1x2,5,0.235,2,2026-12-19,La Liga,Barcelona,Sociedad,H,0.8659,0.9336
+8,regular,home_best,1x2,5,0.235,3,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,H,0.7191,0.8163
+8,regular,home_best,1x2,5,0.235,4,2026-12-19,Bundesliga,Leverkusen,Ein Frankfurt,H,0.6644,0.7543
+8,regular,home_best,1x2,5,0.235,5,2026-12-19,Premier League,Man City,Hull,H,0.8016,0.7012
+9,regular,home_best,1x2,6,0.1463,1,2026-12-14,Serie A,Juventus,Monza,H,0.7085,1.033
+9,regular,home_best,1x2,6,0.1463,2,2026-12-19,La Liga,Barcelona,Sociedad,H,0.8659,0.9336
+9,regular,home_best,1x2,6,0.1463,3,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,H,0.7191,0.8163
+9,regular,home_best,1x2,6,0.1463,4,2026-12-19,Bundesliga,Leverkusen,Ein Frankfurt,H,0.6644,0.7543
+9,regular,home_best,1x2,6,0.1463,5,2026-12-19,Premier League,Man City,Hull,H,0.8016,0.7012
+9,regular,home_best,1x2,6,0.1463,6,2026-12-19,La Liga,Sevilla,Santander,H,0.6225,0.6712
+10,regular,home_best,1x2,7,0.1078,1,2026-12-14,Serie A,Juventus,Monza,H,0.7085,1.033
+10,regular,home_best,1x2,7,0.1078,2,2026-12-19,La Liga,Barcelona,Sociedad,H,0.8659,0.9336
+10,regular,home_best,1x2,7,0.1078,3,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,H,0.7191,0.8163
+10,regular,home_best,1x2,7,0.1078,4,2026-12-19,Bundesliga,Leverkusen,Ein Frankfurt,H,0.6644,0.7543
+10,regular,home_best,1x2,7,0.1078,5,2026-12-19,Premier League,Man City,Hull,H,0.8016,0.7012
+10,regular,home_best,1x2,7,0.1078,6,2026-12-19,La Liga,Sevilla,Santander,H,0.6225,0.6712
+10,regular,home_best,1x2,7,0.1078,7,2026-12-20,Premier League,Brighton,Ipswich,H,0.7367,0.6445
+11,regular,dc_best,dc,3,0.7406,1,2026-12-18,Serie A,Lecce,Inter,X2,0.8977,1.7699
+11,regular,dc_best,dc,3,0.7406,2,2026-12-19,La Liga,Barcelona,Sociedad,1X,0.9489,1.3834
+11,regular,dc_best,dc,3,0.7406,3,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,1X,0.8694,1.3346
+12,regular,dc_best,dc,4,0.6608,1,2026-12-18,Serie A,Lecce,Inter,X2,0.8977,1.7699
+12,regular,dc_best,dc,4,0.6608,2,2026-12-14,Serie A,Juventus,Monza,1X,0.8922,1.7591
+12,regular,dc_best,dc,4,0.6608,3,2026-12-19,La Liga,Barcelona,Sociedad,1X,0.9489,1.3834
+12,regular,dc_best,dc,4,0.6608,4,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,1X,0.8694,1.3346
+13,regular,dc_best,dc,5,0.5937,1,2026-12-18,Serie A,Lecce,Inter,X2,0.8977,1.7699
+13,regular,dc_best,dc,5,0.5937,2,2026-12-14,Serie A,Juventus,Monza,1X,0.8922,1.7591
+13,regular,dc_best,dc,5,0.5937,3,2026-12-19,La Liga,Barcelona,Sociedad,1X,0.9489,1.3834
+13,regular,dc_best,dc,5,0.5937,4,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,1X,0.8694,1.3346
+13,regular,dc_best,dc,5,0.5937,5,2026-12-20,La Liga,La Coruna,Real Madrid,X2,0.8985,1.3099
+14,regular,dc_best,dc,6,0.4941,1,2026-12-18,Serie A,Lecce,Inter,X2,0.8977,1.7699
+14,regular,dc_best,dc,6,0.4941,2,2026-12-14,Serie A,Juventus,Monza,1X,0.8922,1.7591
+14,regular,dc_best,dc,6,0.4941,3,2026-12-19,La Liga,Barcelona,Sociedad,1X,0.9489,1.3834
+14,regular,dc_best,dc,6,0.4941,4,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,1X,0.8694,1.3346
+14,regular,dc_best,dc,6,0.4941,5,2026-12-20,La Liga,La Coruna,Real Madrid,X2,0.8985,1.3099
+14,regular,dc_best,dc,6,0.4941,6,2026-12-19,Bundesliga,Leverkusen,Ein Frankfurt,1X,0.8322,1.2775
+15,regular,dc_best,dc,7,0.4088,1,2026-12-18,Serie A,Lecce,Inter,X2,0.8977,1.7699
+15,regular,dc_best,dc,7,0.4088,2,2026-12-14,Serie A,Juventus,Monza,1X,0.8922,1.7591
+15,regular,dc_best,dc,7,0.4088,3,2026-12-19,La Liga,Barcelona,Sociedad,1X,0.9489,1.3834
+15,regular,dc_best,dc,7,0.4088,4,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,1X,0.8694,1.3346
+15,regular,dc_best,dc,7,0.4088,5,2026-12-20,La Liga,La Coruna,Real Madrid,X2,0.8985,1.3099
+15,regular,dc_best,dc,7,0.4088,6,2026-12-19,Bundesliga,Leverkusen,Ein Frankfurt,1X,0.8322,1.2775
+15,regular,dc_best,dc,7,0.4088,7,2026-12-19,La Liga,Sevilla,Santander,1X,0.8274,1.2063
+16,regular,dc_1x_best,dc,3,0.7361,1,2026-12-14,Serie A,Juventus,Monza,1X,0.8922,1.7591
+16,regular,dc_1x_best,dc,3,0.7361,2,2026-12-19,La Liga,Barcelona,Sociedad,1X,0.9489,1.3834
+16,regular,dc_1x_best,dc,3,0.7361,3,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,1X,0.8694,1.3346
+17,regular,dc_1x_best,dc,4,0.6126,1,2026-12-14,Serie A,Juventus,Monza,1X,0.8922,1.7591
+17,regular,dc_1x_best,dc,4,0.6126,2,2026-12-19,La Liga,Barcelona,Sociedad,1X,0.9489,1.3834
+17,regular,dc_1x_best,dc,4,0.6126,3,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,1X,0.8694,1.3346
+17,regular,dc_1x_best,dc,4,0.6126,4,2026-12-19,Bundesliga,Leverkusen,Ein Frankfurt,1X,0.8322,1.2775
+18,regular,dc_1x_best,dc,5,0.5069,1,2026-12-14,Serie A,Juventus,Monza,1X,0.8922,1.7591
+18,regular,dc_1x_best,dc,5,0.5069,2,2026-12-19,La Liga,Barcelona,Sociedad,1X,0.9489,1.3834
+18,regular,dc_1x_best,dc,5,0.5069,3,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,1X,0.8694,1.3346
+18,regular,dc_1x_best,dc,5,0.5069,4,2026-12-19,Bundesliga,Leverkusen,Ein Frankfurt,1X,0.8322,1.2775
+18,regular,dc_1x_best,dc,5,0.5069,5,2026-12-19,La Liga,Sevilla,Santander,1X,0.8274,1.2063
+19,regular,dc_1x_best,dc,6,0.4709,1,2026-12-14,Serie A,Juventus,Monza,1X,0.8922,1.7591
+19,regular,dc_1x_best,dc,6,0.4709,2,2026-12-19,La Liga,Barcelona,Sociedad,1X,0.9489,1.3834
+19,regular,dc_1x_best,dc,6,0.4709,3,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,1X,0.8694,1.3346
+19,regular,dc_1x_best,dc,6,0.4709,4,2026-12-19,Bundesliga,Leverkusen,Ein Frankfurt,1X,0.8322,1.2775
+19,regular,dc_1x_best,dc,6,0.4709,5,2026-12-19,La Liga,Sevilla,Santander,1X,0.8274,1.2063
+19,regular,dc_1x_best,dc,6,0.4709,6,2026-12-19,Premier League,Man City,Hull,1X,0.929,1.099
+20,regular,dc_1x_best,dc,7,0.4244,1,2026-12-14,Serie A,Juventus,Monza,1X,0.8922,1.7591
+20,regular,dc_1x_best,dc,7,0.4244,2,2026-12-19,La Liga,Barcelona,Sociedad,1X,0.9489,1.3834
+20,regular,dc_1x_best,dc,7,0.4244,3,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,1X,0.8694,1.3346
+20,regular,dc_1x_best,dc,7,0.4244,4,2026-12-19,Bundesliga,Leverkusen,Ein Frankfurt,1X,0.8322,1.2775
+20,regular,dc_1x_best,dc,7,0.4244,5,2026-12-19,La Liga,Sevilla,Santander,1X,0.8274,1.2063
+20,regular,dc_1x_best,dc,7,0.4244,6,2026-12-19,Premier League,Man City,Hull,1X,0.929,1.099
+20,regular,dc_1x_best,dc,7,0.4244,7,2026-12-20,Premier League,Brighton,Ipswich,1X,0.9013,1.0662
+21,mega,top_mixed,1x2,8,0.0822,1,2026-12-14,Serie A,Juventus,Monza,H,0.7085,1.033
+21,mega,top_mixed,1x2,8,0.0822,2,2026-12-19,La Liga,Barcelona,Sociedad,H,0.8659,0.9336
+21,mega,top_mixed,1x2,8,0.0822,3,2026-12-18,Serie A,Lecce,Inter,A,0.7442,0.8427
+21,mega,top_mixed,1x2,8,0.0822,4,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,H,0.7191,0.8163
+21,mega,top_mixed,1x2,8,0.0822,5,2026-12-19,Bundesliga,Leverkusen,Ein Frankfurt,H,0.6644,0.7543
+21,mega,top_mixed,1x2,8,0.0822,6,2026-12-19,Premier League,Man City,Hull,H,0.8016,0.7012
+21,mega,top_mixed,1x2,8,0.0822,7,2026-12-19,La Liga,Sevilla,Santander,H,0.6225,0.6712
+21,mega,top_mixed,1x2,8,0.0822,8,2026-12-20,La Liga,La Coruna,Real Madrid,A,0.7552,0.6323
+22,mega,top_mixed,1x2,12,0.0176,1,2026-12-14,Serie A,Juventus,Monza,H,0.7085,1.033
+22,mega,top_mixed,1x2,12,0.0176,2,2026-12-19,La Liga,Barcelona,Sociedad,H,0.8659,0.9336
+22,mega,top_mixed,1x2,12,0.0176,3,2026-12-18,Serie A,Lecce,Inter,A,0.7442,0.8427
+22,mega,top_mixed,1x2,12,0.0176,4,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,H,0.7191,0.8163
+22,mega,top_mixed,1x2,12,0.0176,5,2026-12-19,Bundesliga,Leverkusen,Ein Frankfurt,H,0.6644,0.7543
+22,mega,top_mixed,1x2,12,0.0176,6,2026-12-19,Premier League,Man City,Hull,H,0.8016,0.7012
+22,mega,top_mixed,1x2,12,0.0176,7,2026-12-19,La Liga,Sevilla,Santander,H,0.6225,0.6712
+22,mega,top_mixed,1x2,12,0.0176,8,2026-12-20,La Liga,La Coruna,Real Madrid,A,0.7552,0.6323
+22,mega,top_mixed,1x2,12,0.0176,9,2026-12-20,Premier League,Arsenal,Man United,H,0.7136,0.6243
+22,mega,top_mixed,1x2,12,0.0176,10,2026-12-20,Premier League,Brighton,Ipswich,H,0.7367,0.6445
+22,mega,top_mixed,1x2,12,0.0176,11,2026-12-19,Premier League,Bournemouth,Coventry,H,0.6978,0.6105
+22,mega,top_mixed,1x2,12,0.0176,12,2026-12-19,Bundesliga,Augsburg,Paderborn,H,0.584,0.4158
+23,mega,dc_best,dc,8,0.3798,1,2026-12-14,Serie A,Juventus,Monza,1X,0.8922,1.7591
+23,mega,dc_best,dc,8,0.3798,2,2026-12-18,Serie A,Lecce,Inter,X2,0.8977,1.7699
+23,mega,dc_best,dc,8,0.3798,3,2026-12-19,La Liga,Barcelona,Sociedad,1X,0.9489,1.3834
+23,mega,dc_best,dc,8,0.3798,4,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,1X,0.8694,1.3346
+23,mega,dc_best,dc,8,0.3798,5,2026-12-20,La Liga,La Coruna,Real Madrid,X2,0.8985,1.3099
+23,mega,dc_best,dc,8,0.3798,6,2026-12-19,Bundesliga,Leverkusen,Ein Frankfurt,1X,0.8322,1.2775
+23,mega,dc_best,dc,8,0.3798,7,2026-12-19,La Liga,Sevilla,Santander,1X,0.8274,1.2063
+23,mega,dc_best,dc,8,0.3798,8,2026-12-19,Premier League,Man City,Hull,1X,0.929,1.099
+24,mega,dc_best,dc,12,0.2098,1,2026-12-14,Serie A,Juventus,Monza,1X,0.8922,1.7591
+24,mega,dc_best,dc,12,0.2098,2,2026-12-18,Serie A,Lecce,Inter,X2,0.8977,1.7699
+24,mega,dc_best,dc,12,0.2098,3,2026-12-19,La Liga,Barcelona,Sociedad,1X,0.9489,1.3834
+24,mega,dc_best,dc,12,0.2098,4,2026-12-18,Bundesliga,Bayern Munich,Werder Bremen,1X,0.8694,1.3346
+24,mega,dc_best,dc,12,0.2098,5,2026-12-20,La Liga,La Coruna,Real Madrid,X2,0.8985,1.3099
+24,mega,dc_best,dc,12,0.2098,6,2026-12-19,Bundesliga,Leverkusen,Ein Frankfurt,1X,0.8322,1.2775
+24,mega,dc_best,dc,12,0.2098,7,2026-12-19,La Liga,Sevilla,Santander,1X,0.8274,1.2063
+24,mega,dc_best,dc,12,0.2098,8,2026-12-19,Premier League,Man City,Hull,1X,0.929,1.099
+24,mega,dc_best,dc,12,0.2098,9,2026-12-20,Premier League,Brighton,Ipswich,1X,0.9013,1.0662
+24,mega,dc_best,dc,12,0.2098,10,2026-12-20,Premier League,Arsenal,Man United,1X,0.8847,1.0465
+24,mega,dc_best,dc,12,0.2098,11,2026-12-19,Premier League,Bournemouth,Coventry,1X,0.8848,1.0467
+24,mega,dc_best,dc,12,0.2098,12,2026-12-14,Serie A,Atalanta,Genoa,1X,0.7831,0.9684
